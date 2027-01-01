@@ -492,7 +492,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   <div style="background:#171a20;border:1px solid #2a2e37;border-radius:16px;padding:26px;max-width:520px;width:100%">
     <img src="asset-02.png" alt="Travauzia" style="height:42px;width:auto;display:block;margin:0 auto 8px">
     <h1 style="text-align:center;font-size:1.2rem;margin:0 0 4px">Bienvenue dans votre application Travauzia</h1>
-    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 6px">Elle transforme la photo d'une pièce <strong>avant</strong> nettoyage en image <strong>après</strong> nettoyage, puis vous composez le devis.</p>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 6px">Elle transforme la photo d'une pièce <strong>avant</strong> travaux en image <strong>après</strong> travaux, puis vous composez le devis.</p>
     <p style="text-align:center;font-size:.95rem;margin:10px 0 14px"><strong>Choisissez votre modèle de génération</strong> (open source, gratuit) :</p>
     <div style="display:grid;gap:10px">
       <button type="button" class="app-card" data-choix-modele="qwen" style="text-align:left;cursor:pointer;width:100%">
@@ -547,7 +547,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
         <label>Pièce
           <select id="pPiece"><option>Salon</option><option>Cuisine</option><option>Salle de bain</option><option>Chambre</option><option>Salle à manger</option><option>Bureau</option><option>Entrée / couloir</option><option>Autre pièce</option></select></label>
         <label>Type de travaux
-          <select id="pTravaux"><option>Nettoyage complet</option><option>Remise en état après travaux</option><option>Bureaux &amp; commerces</option><option>Vitres</option><option>Sols</option><option>Après chantier</option><option>Autre</option></select></label>
+          <select id="pTravaux"><option>Peinture intérieure</option><option>Peinture extérieure</option><option>Isolation</option><option>Carrelage</option><option>Faïence</option><option>Enduits &amp; préparation</option><option>Placo &amp; cloisons</option><option>Revêtement de sol</option><option>Autre</option></select></label>
       </div>
       <button class="btn btn-neon" type="submit">➕ Créer le projet</button>
       <p class="mini" id="projetMsg" role="status"></p>
@@ -570,7 +570,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
         </select></label>
       <label style="display:block;margin-bottom:12px">Type de travaux
         <select id="gTravaux" style="width:100%;margin-top:4px">
-          <option>Nettoyage complet</option><option>Remise en état après travaux</option><option>Bureaux &amp; commerces</option><option>Vitres</option><option>Sols</option><option>Après chantier</option><option>Autre</option>
+          <option>Peinture intérieure</option><option>Peinture extérieure</option><option>Isolation</option><option>Carrelage</option><option>Faïence</option><option>Enduits &amp; préparation</option><option>Placo &amp; cloisons</option><option>Revêtement de sol</option><option>Autre</option>
         </select></label>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <label class="shot">Avant<input type="file" accept="image/*" capture="environment" id="gFile" hidden><span class="shot-box big" id="gAvantBox">📸<br>Prendre une photo<br>ou en choisir une<br><strong>AVANT travaux</strong></span></label>
@@ -758,13 +758,16 @@ $('loginForm').addEventListener('submit', function(e){
 /* ---------- Génération de l'après (modèles open source) ---------- */
 function promptPour(travaux){
   var spec = {
-    'Remise en état après travaux': 'Clean this space after renovation works: remove all construction dust, paint marks and debris, every surface spotless, ready to live in.',
-    'Après chantier': 'Clean this space after construction works: remove all dust, debris and marks, every surface spotless, ready to use.',
-    'Bureaux & commerces': 'Deep clean this professional space: spotless work areas, clean shiny floor, bright and tidy, ready to welcome clients.',
-    'Vitres': 'Clean all windows and glass until crystal clear and streak-free, the whole room bright and spotless.',
-    'Sols': 'Deep clean and polish the floor until it shines like new, all stains and dirt removed, room tidy and fresh.'
-  }[travaux] || 'Deep clean this space completely: spotless clean surfaces, polished shiny floor, dust-free, fresh and bright, everything cleaned, tidied and sanitized.';
-  return spec + ' Keep the same room layout, furniture positions, camera angle and perspective. The result must look like a real photograph of the same space after professional cleaning. Photorealistic.';
+    'Peinture intérieure': 'Repaint all walls and ceiling in a fresh clean modern colour, perfectly smooth finish, room bright and tidy.',
+    'Peinture extérieure': 'Repaint the facade in a fresh clean colour, repaired and spotless, like newly renovated.',
+    'Isolation': 'Renovate the room with newly insulated, perfectly smooth freshly painted walls and a cosy, bright, finished look.',
+    'Carrelage': 'Install a brand new modern tiled floor with clean grout lines, walls freshly painted, room bright and finished.',
+    'Faïence': 'Install new modern wall tiles with clean joints in this bathroom or kitchen, surfaces bright and finished.',
+    'Enduits & préparation': 'Replaster and repaint all walls perfectly smooth in a fresh clean colour, room fully finished.',
+    'Placo & cloisons': 'Build clean new plasterboard walls and partitions, freshly painted, room bright and finished.',
+    'Revêtement de sol': 'Install a brand new modern floor covering, clean and finished, with new skirting boards.'
+  }[travaux] || 'Renovate the whole room completely: fresh clean painted walls, new modern floor, tidy and bright, all renovation work fully finished.';
+  return spec + ' Keep the same room layout, furniture positions, camera angle and perspective. The result must look like a real photograph of the same room after renovation. Photorealistic.';
 }
 function reduireDataUrl(dataUrl, maxDim){
   return new Promise(function(resolve){
@@ -1005,7 +1008,7 @@ function telechargerDoc(d){
   var titre = d.facture ? ('Facture ' + d.facture.numero) : 'Devis Travauzia';
   var lignes = (d.facture ? d.facture.lignes : (d.lignes || [d.detail])).map(function(l){ return '<tr><td style="padding:6px;border-bottom:1px solid #ddd">' + escHtml(l) + '</td></tr>'; }).join('');
   var html = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>' + escHtml(titre) + '</title></head><body style="font-family:Arial,sans-serif;max-width:700px;margin:30px auto;color:#14161A">'
-    + '<h1 style="margin-bottom:2px">TRAVAUZIA</h1><p style="color:#666;margin-top:0">Nettoyage &amp; remise en état — Charleville-Mézières</p>'
+    + '<h1 style="margin-bottom:2px">TRAVAUZIA</h1><p style="color:#666;margin-top:0">Peinture • Isolation • Carrelage — Charleville-Mézières</p>'
     + '<h2>' + escHtml(titre) + '</h2><p>Client : <strong>' + escHtml(d.nom) + '</strong>' + (d.tel ? ' · ' + escHtml(d.tel) : '') + '<br>Date : ' + escHtml(d.facture ? d.facture.date : (d.date || '')) + '</p>'
     + '<table style="width:100%;border-collapse:collapse">' + lignes + '</table>'
     + '<p style="font-size:1.2rem"><strong>Total : ' + eur(d.montant) + '</strong></p>'
