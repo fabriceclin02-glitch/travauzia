@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Travauzia — Application de l’entreprise</title>
+<meta name="description" content="Application de l'artisan Travauzia : projets clients, génération d'après par IA open source, devis et factures.">
+<meta name="theme-color" content="#14161A">
+<link rel="manifest" href="manifest-app.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* ===== Travauzia — design system ===== */
+:root{
+  --anthra:#14161A;
+  --bg:#0B0C0F;
+  --bg2:#101216;
+  --panel:#17191F;
+  --panel2:#1E2027;
+  --silver:#C9CCD1;
+  --silver-dim:#9BA0A8;
+  --gold:#C9A96A;
+  --gold-2:#E7CE9A;
+  --neon:#FF6B00;
+  --neon-2:#FF8A3D;
+  --ink:#F2F3F5;
+  --muted:#A7ABB5;
+  --line:#26282F;
+  --metal:linear-gradient(180deg,#FAFBFC 0%,#E4E6EA 30%,#C9CCD1 48%,#83878F 56%,#E9EBEF 76%,#B7BBC4 100%);
+  --metal-gold:linear-gradient(180deg,#F6E7C3 0%,#E7CE9A 35%,#C9A96A 55%,#9A7F45 72%,#E7CE9A 100%);
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.45);
+  --shadow-soft:0 14px 38px rgba(0,0,0,.5);
+  --glow:0 14px 42px rgba(255,107,0,.32),0 4px 14px rgba(255,107,0,.22);
+  --hairline:linear-gradient(90deg,transparent,var(--silver) 18%,var(--gold) 52%,var(--neon) 88%,transparent);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* Fond anthracite à trame géométrique, comme la planche */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(115deg,rgba(201,204,209,.045) 0 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(245deg,rgba(201,169,106,.05) 0 1px,transparent 1px) 0 0/170px 170px,
+  radial-gradient(1100px 520px at 85% -80px,rgba(255,107,0,.07),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(201,169,106,.05),transparent 60%),
+  var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,[role="button"],select,summary,input,textarea{min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.metal-text{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75)) drop-shadow(0 10px 22px rgba(255,107,0,.20))}
+.gold-text{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.7))}
+
+/* ---------- Nav ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(16,18,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hairline);opacity:.8}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+.logo-link{display:inline-flex;line-height:0}
+.logo-img{height:56px;width:auto;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 1px rgba(201,204,209,.18),0 6px 22px rgba(255,107,0,.18)}
+.nav nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted)}
+.nav nav a:hover{color:#fff;background:rgba(255,107,0,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;font-size:.98rem;min-height:44px;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.btn-neon{background:linear-gradient(135deg,var(--neon-2),var(--neon) 55%,#E85D00);color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(255,107,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid #34363f}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.mini-btn{display:inline-flex;align-items:center;border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px;margin:2px 4px 2px 0}
+.mini-btn:hover{border-color:var(--neon);color:var(--neon-2)}
+.mini-btn.pay{border-color:rgba(46,190,105,.5);color:#4ADE80}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--anthra);color:#f4f4f7;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.9) 0%,rgba(10,11,14,.62) 48%,rgba(10,11,14,.12) 100%),linear-gradient(0deg,rgba(10,11,14,.72),transparent 45%)}
+.hero .inner{position:relative;padding:64px 0 84px;max-width:660px}
+.hero .logo-hero{width:min(520px,100%);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(201,204,209,.22),0 18px 50px rgba(255,107,0,.28);margin-bottom:34px}
+.hero .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FFB37A;border:1px solid rgba(255,138,61,.55);padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:20px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero p{font-size:1.13rem;color:#D8DAE1;max-width:34rem}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.hero .stats b{display:block;font-size:1.55rem;font-weight:800}
+.hero .stats span{font-size:.85rem;color:#B9BBC7;letter-spacing:.04em}
+
+/* ---------- Sections ---------- */
+section{padding:72px 0}
+section.alt{background:linear-gradient(180deg,var(--bg2),rgba(16,18,22,.4));border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 12px;font-weight:800}
+h2 .n{color:var(--neon);text-shadow:0 0 22px rgba(255,107,0,.45)}
+.lede{color:var(--muted);max-width:44rem;font-size:1.05rem;margin:0 0 34px}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:0 0 12px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker::after{content:"";display:block;width:52px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--neon),transparent);box-shadow:0 0 12px rgba(255,107,0,.7)}
+.board-img{border-radius:20px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14);width:100%}
+.swatches{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.swatch{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-soft)}
+.swatch i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 5px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.5)}
+.swatch code{color:var(--muted);font-weight:500}
+
+/* ---------- Avant / Après slider ---------- */
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14),0 18px 54px rgba(255,107,0,.14);aspect-ratio:16/8.2;background:#000;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--neon);transform:translateX(-50%);box-shadow:0 0 22px rgba(255,107,0,.95),0 0 6px rgba(255,107,0,.9);pointer-events:none}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-size:.8rem;font-weight:800;padding:10px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--glow)}
+.ba .lbl{position:absolute;top:14px;font-size:.75rem;font-weight:800;letter-spacing:.16em;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;pointer-events:none;border:1px solid rgba(255,255,255,.16)}
+.ba .lbl.l{left:14px}.ba .lbl.r{right:14px;color:#FFB37A;border-color:rgba(255,138,61,.5)}
+.ba-range{width:100%;height:44px;accent-color:var(--neon);cursor:ew-resize;margin-top:6px}
+.ba-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
+
+/* ---------- Cartes génériques ---------- */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);position:relative}
+.card::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.75}
+
+/* ---------- Rooms ---------- */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.room{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.room .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.room .ph img{width:100%;height:100%;object-fit:cover}
+.room .ph .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.68);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.room .ph .tag.ap{color:#FFB37A;border-color:rgba(255,138,61,.55);box-shadow:0 0 16px rgba(255,107,0,.35)}
+.room .body{padding:20px 22px 24px}
+.room h3{margin:0 0 6px;font-size:1.25rem;font-weight:800}
+.room p{color:var(--muted);margin:0 0 12px;font-size:.96rem}
+.room ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.94rem}
+.room .mat{border-top:1px dashed #33353F;padding-top:12px;font-size:.92rem}
+.room .mat b{color:var(--gold)}
+.toggle{display:inline-flex;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.toggle button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+
+/* ---------- Revêtements ---------- */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.mat-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.mat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon));box-shadow:0 2px 12px rgba(255,107,0,.35)}
+.mat-card h3{margin:0 0 6px;font-size:1.05rem;font-weight:700}
+.mat-card p{margin:0;color:var(--muted);font-size:.93rem}
+.mat-card .where{margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--neon-2);text-transform:uppercase}
+
+/* ---------- Vidéos de pose ---------- */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.vid{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit;width:100%;transition:transform .2s ease,box-shadow .2s ease}
+.vid:hover{transform:translateY(-4px);box-shadow:var(--shadow),var(--glow)}
+.vid .ph{position:relative;aspect-ratio:16/10;overflow:hidden;display:block}
+.vid .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover .ph img{transform:scale(1.05)}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play i{font-style:normal;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 8px rgba(255,107,0,.22),var(--glow)}
+.vid .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:8px}
+.vid .body{padding:18px 20px 20px;display:block}
+.vid h3{margin:0 0 4px;font-size:1.08rem}
+.vid p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---------- Métiers / process ---------- */
+.trades{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.trade{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.trade::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.6}
+.trade .ic{font-size:1.55rem;margin-bottom:12px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#101216;border:1px solid #2E3038;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.45)}
+.trade h3{margin:0 0 6px;font-size:1.08rem;font-weight:700}
+.trade p{margin:0;color:var(--muted);font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{padding:24px;border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.step b.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--neon);color:var(--neon-2);font-size:1.05rem;margin-bottom:12px;box-shadow:0 0 18px rgba(255,107,0,.35),inset 0 0 12px rgba(255,107,0,.15)}
+.step h3{margin:0 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- Devis ---------- */
+.devis{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);color:#F2F2F5;border-radius:26px;padding:40px;box-shadow:var(--shadow),0 0 0 1px rgba(201,169,106,.28),0 22px 60px rgba(255,107,0,.13)}
+.devis h2{color:#fff}
+.devis .lede{color:#C6C7D2}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.grid .full{grid-column:1/-1}
+label{font-size:.88rem;font-weight:700;display:block;margin-bottom:6px;color:#E8E8EE}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,107,0,.65);outline-offset:1px;border-color:var(--neon)}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical}
+.recap{display:none;margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,170,90,.5);border-radius:14px;padding:20px;white-space:pre-wrap;font-size:.95rem}
+.recap.show{display:block}
+
+/* ---------- Application + Dashboard ---------- */
+.app-grid{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+.phone{background:linear-gradient(180deg,#15161C,#0C0D11);border:1px solid #2C2E39;border-radius:34px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.08),0 22px 60px rgba(255,107,0,.12);color:#EEEFF4;max-width:420px}
+.phone-head{padding:16px 20px 14px;border-bottom:1px solid #26282F;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phone-head img{height:38px;width:auto;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.phone-head span{font-size:.76rem;color:#9A9DAB;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.phone-body{padding:18px 20px 22px}
+.phone-body h3{font-size:1rem;margin:18px 0 10px;font-weight:800}
+.phone-body h3:first-child{margin-top:0}
+.phone-body label{display:block;font-size:.84rem;color:#C9CAD6;margin-bottom:10px;font-weight:600}
+.phone-body input,.phone-body select{margin-top:5px;background:rgba(255,255,255,.06)}
+.shoot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-box{position:relative;display:grid;place-items:center;text-align:center;min-height:96px;border:1.5px dashed rgba(255,150,70,.6);border-radius:14px;color:#FFB37A;font-size:.8rem;font-weight:700;padding:8px;background-size:cover;background-position:center;cursor:pointer;margin-top:5px;overflow:hidden}
+.shot-box.filled{border-style:solid;border-color:rgba(255,138,61,.8);color:#fff}
+.shot-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot-box .cap{position:relative;z-index:1;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;font-size:.7rem;letter-spacing:.08em}
+.cam{margin-top:14px;background:rgba(255,255,255,.03);border:1px solid #2A2C36;border-radius:16px;padding:14px}
+.cam video.view{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:none;margin-bottom:10px}
+.cam video.view.live{display:block}
+.cam .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cam .row-btns .btn{padding:9px 14px;font-size:.85rem;min-height:40px;flex:1 1 auto}
+.cam .row-btns .btn-ghost{flex:1 1 auto}
+.rec-dot{display:none;width:10px;height:10px;border-radius:50%;background:#FF3B30;box-shadow:0 0 12px #FF3B30}
+.rec-dot.on{display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mini{font-size:.82rem;color:var(--muted)}
+.phone .mini{color:#9A9DAB}
+.app-points{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.login-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.kpi span{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi b{font-size:1.55rem;font-weight:800;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.dash-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.dash-card h3{margin:0 0 14px;font-size:1.05rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.tbl-wrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:800;background:rgba(255,107,0,.15);color:var(--neon-2)}
+.pill.ok{background:rgba(30,160,80,.16);color:#4ADE80}
+.pill.gold{background:rgba(201,169,106,.16);color:var(--gold-2)}
+@media (max-width:900px){.app-grid{grid-template-columns:1fr}.phone{margin:0 auto}.dash-grid{grid-template-columns:1fr}.app-points{grid-template-columns:1fr}}
+/* ---------- Pages PWA V1 (une page par bouton) ---------- */
+.page-off{display:none!important}
+.nav nav button.navlink{background:none;border:0;cursor:pointer;font:inherit;text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted);min-height:40px}
+.nav nav button.navlink:hover{color:#fff;background:rgba(255,107,0,.14)}
+.nav nav button.navlink.on{color:#fff;background:linear-gradient(135deg,var(--neon-2),var(--neon));box-shadow:0 6px 18px rgba(255,107,0,.35)}
+.page-head{padding:54px 0 0}
+/* Barre d'application mobile (PWA) */
+.appbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(13,14,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.appbar button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;cursor:pointer;min-height:52px}
+.appbar button span{font-size:1.25rem;line-height:1}
+.appbar button.on{color:#fff;background:rgba(255,107,0,.18)}
+@media (max-width:900px){.appbar{display:flex}body{padding-bottom:86px}}
+/* Raccourcis accueil */
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.shortcut{text-align:left;cursor:pointer;font:inherit;color:inherit;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.shortcut::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.shortcut .ic{font-size:1.6rem;margin-bottom:10px}
+.shortcut h3{margin:0 0 5px;font-size:1.05rem}
+.shortcut p{margin:0;color:var(--muted);font-size:.92rem}
+.shortcut b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:10px}
+button.trade.svc{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+button.trade.svc:hover{border-color:var(--gold)}
+/* ---------- Studio Caméra (grand format, avant les vidéos de pose) ---------- */
+.camstudio{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.camstudio{grid-template-columns:1fr}}
+.cam-live{background:#000;border:1px solid #2C2E39;border-radius:22px;overflow:hidden;box-shadow:var(--shadow),0 18px 54px rgba(255,107,0,.15)}
+.cam-live video.view{width:100%;aspect-ratio:16/10;object-fit:cover;display:none;background:#000}
+.cam-live video.view.live{display:block}
+.cam-live .placeholder{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:#9A9DAB;padding:30px;font-size:.98rem;background:radial-gradient(600px 300px at 50% 0%,rgba(255,107,0,.12),transparent 65%),#0C0D11}
+.cam-live .placeholder.hide{display:none}
+.cam-live .placeholder .big{font-size:3rem;display:block;margin-bottom:10px}
+.cam-controls{display:flex;flex-wrap:wrap;gap:10px;padding:16px;background:var(--panel)}
+.cam-controls .btn{flex:1 1 160px}
+.shot-box.big{min-height:210px;font-size:.92rem;border-width:2px}
+.perso-ba{margin-top:22px}
+.dossiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.dossier{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-soft)}
+.dossier h4{margin:0 0 6px;font-size:1rem}
+.dossier p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.dossier .thumbs{display:flex;gap:8px;margin-top:10px}
+.dossier .thumbs img{width:50%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+/* ---------- Mascotte artisan ---------- */
+.mascot-band{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}
+.mascot-band img{width:100%;height:480px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.16)}
+.mascot-band ul{margin:0 0 20px;padding-left:20px;color:var(--muted)}
+.mascot-band li{margin-bottom:6px}
+@media (max-width:800px){.mascot-band{grid-template-columns:1fr}.mascot-band img{height:420px;max-width:340px;margin:0 auto}}
+/* ---------- FCLM ---------- */
+.fclm-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.fclm-box textarea{min-height:120px;background:rgba(255,255,255,.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--neon);color:var(--neon-2)}
+.fclm-out{margin-top:18px;background:rgba(255,107,0,.06);border:1px solid rgba(255,138,61,.4);border-radius:14px;padding:20px;display:none}
+.fclm-out.show{display:block}
+.fclm-out h4{margin:14px 0 6px;color:var(--gold-2)}
+.fclm-out h4:first-child{margin-top:0}
+.fclm-out ul{margin:0;padding-left:18px;color:#D8DAE1}
+.fclm-out p{margin:0 0 8px;color:#D8DAE1}
+.fclm-price{font-size:1.3rem;font-weight:800}
+/* ---------- Installation PWA ---------- */
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.install-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-soft)}
+.install-card h3{margin:0 0 8px}
+.install-card ol{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.install-card p{color:var(--muted);font-size:.94rem}
+footer{padding:38px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:var(--bg2)}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .logo-img{height:44px}
+
+/* ---------- Architecture 3 outils ---------- */
+.archi{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.archi-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.archi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.archi-card .ic{font-size:2rem;margin-bottom:10px}
+.archi-card h3{margin:0 0 6px;font-size:1.12rem}
+.archi-card p{margin:0;color:var(--muted);font-size:.93rem}
+.archi-card b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:12px}
+.archi-arrow{display:grid;place-items:center;font-size:1.6rem;color:var(--neon);font-weight:900}
+@media (max-width:900px){.archi{grid-template-columns:1fr}.archi-arrow{transform:rotate(90deg);padding:2px 0}}
+/* ---------- Suivi de chantier A → Z ---------- */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.pipe-step{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:var(--panel);font-size:.8rem;font-weight:700;color:var(--muted)}
+.pipe-step .n{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;border:2px solid #3A3C46;font-size:.95rem}
+.pipe-step.done{color:#4ADE80;border-color:rgba(46,190,105,.45)}
+.pipe-step.done .n{border-color:#2EBE69;color:#4ADE80}
+.pipe-step.now{color:#fff;border-color:var(--neon);box-shadow:0 0 18px rgba(255,107,0,.3)}
+.pipe-step.now .n{border-color:var(--neon);color:var(--neon-2)}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.checklist li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:.92rem;color:#D8DAE1}
+.checklist li::before{content:"✓ ";color:#4ADE80;font-weight:900}
+.checklist li.todo::before{content:"○ ";color:var(--muted)}
+@media (max-width:700px){.checklist{grid-template-columns:1fr}}
+.marge-hero{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);border:1px solid rgba(201,169,106,.35);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.marge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:16px}
+.marge-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.marge-cell span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#B9BBC7;font-weight:700}
+.marge-cell b{font-size:1.4rem;font-weight:800}
+.marge-cell.big b{font-size:2rem;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marge-cell.neg b{color:#FF7A6B}.marge-cell.pos b{color:#4ADE80}
+.store-best{outline:2px solid #2EBE69;background:rgba(30,160,80,.08)}
+.badge-best{display:inline-block;background:rgba(30,160,80,.2);color:#4ADE80;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:6px}
+.form-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.form-inline label{font-size:.84rem;font-weight:700;display:block;margin-bottom:4px;color:#E8E8EE}
+.total-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px dashed rgba(255,170,90,.5);border-radius:12px;background:rgba(255,107,0,.05)}
+.total-line b{font-size:1.25rem}
+
+/* ---------- Modal vidéo ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,9,.9);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;overflow:hidden;box-shadow:var(--shadow)}
+.modal .stage{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.modal .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal .stage img.top{opacity:0}
+.modal.playing .stage img.top{animation:reveal 9s linear forwards}
+@keyframes reveal{0%{opacity:0}25%{opacity:0}70%{opacity:1}100%{opacity:1}}
+.modal .bar{height:6px;background:var(--panel2)}
+.modal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--neon));box-shadow:0 0 12px rgba(255,107,0,.6)}
+.modal.playing .bar i{animation:prog 9s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+.modal .mbody{padding:20px 24px 24px}
+.modal .mbody h3{margin:0 0 6px}
+.modal .mbody p{margin:0;color:var(--muted);font-size:.95rem}
+.modal .steps-line{margin-top:12px;font-weight:700;color:var(--neon-2);font-size:.92rem;min-height:1.4em}
+.modal .close{margin-top:16px}
+@media (prefers-reduced-motion: reduce){
+  .modal.playing .stage img.top,.modal.playing .bar i{animation-duration:.1s}
+  .rec-dot.on{animation:none}
+  html{scroll-behavior:auto}
+}
+/* ---------- Accueil Travauzia ---------- */
+.phone-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.95rem;color:var(--ink);padding:10px 6px;white-space:nowrap}
+.phone-link:hover{color:var(--neon-2)}
+.hero2{position:relative;background:var(--anthra);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero2 .inner{position:relative;padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero2 h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.03;margin:18px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero2 h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero2 p.sub{font-size:1.13rem;color:#D8DAE1;max-width:32rem;margin:0}
+.hero2 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero2 .mascot img{width:100%;height:540px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.18)}
+.neon-frame{position:relative;border-radius:22px;padding:3px;background:linear-gradient(120deg,#22D3EE,#67E8F9 30%,#C9A96A 55%,#FF6B00 85%);box-shadow:0 0 34px rgba(34,211,238,.35),0 0 44px rgba(255,107,0,.35),var(--shadow);margin:6px 0 64px}
+.neon-frame img{border-radius:19px;width:100%;height:clamp(280px,52vw,520px);object-fit:cover}
+.rating-badge{position:absolute;left:18px;bottom:18px;background:rgba(8,9,12,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rating-badge .stars{color:#FFB020;letter-spacing:.12em;margin-right:8px}
+.rating-badge small{display:block;font-weight:600;color:#C9CAD6;font-size:.74rem;letter-spacing:.04em}
+@media (max-width:900px){.hero2 .inner{grid-template-columns:1fr}.hero2 .mascot img{height:440px;max-width:360px;margin:0 auto}}
+.trade-strip{background:#0D0E12;border-bottom:1px solid var(--line);padding:16px 0}
+.trade-strip .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;font-weight:800;font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;color:#D8DAE1}
+.trade-strip i{font-style:normal;color:var(--neon);text-shadow:0 0 10px rgba(255,107,0,.8)}
+.medallions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.medallion{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center;box-shadow:var(--shadow-soft);cursor:pointer;font:inherit;color:inherit;width:100%}
+.medallion:hover{border-color:var(--gold)}
+.medallion .med{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--neon-2);background:radial-gradient(circle at 32% 28%,#2A2C36,#101216 70%);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(201,169,106,.55),0 0 22px rgba(255,107,0,.25),inset 0 2px 6px rgba(255,255,255,.12)}
+.medallion .med svg{width:36px;height:36px}
+.medallion h3{margin:0 0 6px;font-size:1.05rem}
+.medallion p{margin:0;color:var(--muted);font-size:.9rem}
+footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* ---------- Accueil fidèle à la maquette ---------- */
+.nav{gap:12px}
+.nav nav{gap:0;flex-wrap:nowrap}
+.nav nav button.navlink{text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;padding:10px 8px;white-space:nowrap}
+.btn-outline{background:rgba(255,107,0,.07);color:#FFB37A;border:1px solid rgba(255,138,61,.65);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.btn-outline:hover{border-color:var(--neon);color:#fff}
+.phone-block{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.phone-block .ic{width:42px;height:42px;flex:none;border:1px solid rgba(255,138,61,.6);border-radius:50%;display:grid;place-items:center;color:var(--neon-2);font-size:1.02rem}
+.phone-block b{display:block;font-size:.96rem;line-height:1.15}
+.phone-block small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+.hero2{background:radial-gradient(900px 480px at 80% -40px,rgba(34,211,238,.09),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(255,107,0,.06),transparent 60%),linear-gradient(180deg,#07090F,#0A0C12)}
+.hero2 .inner{grid-template-columns:1.04fr .96fr;padding:46px 0 42px;gap:30px}
+.hero-kicker{color:var(--gold-2);letter-spacing:.28em;font-weight:800;font-size:.8rem;text-transform:uppercase}
+.hero2 h1{font-size:clamp(2.6rem,5.4vw,4.3rem)}
+.gold-metal{background:linear-gradient(180deg,#FFFFFF 5%,#F3E2B8 42%,#C9A96A 72%,#93743E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75))}
+.swoosh{display:block;margin:2px 0 4px}
+.play-ic{width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:.58rem;flex:none}
+.hero-badges{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+.hbadge{display:flex;gap:10px;align-items:center;padding:4px 16px;border-left:1px solid rgba(255,255,255,.12);font-size:.79rem;font-weight:700;line-height:1.3}
+.hbadge:first-child{border-left:0;padding-left:0}
+.hbadge svg{width:30px;height:30px;color:var(--gold);flex:none}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center;border-radius:8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);mask-composite:intersect}
+@media (max-width:900px){.hero-visual img{min-height:0}.hero2 .inner{grid-template-columns:1fr}}
+@media (max-width:640px){.phone-block small{display:none}.phone-block b{font-size:.84rem}.phone-block .ic{width:36px;height:36px}.btn-outline{padding:10px 13px;font-size:.84rem}.nav{gap:8px}}
+.center-head{text-align:center}
+.center-head .kicker::after{margin-left:auto;margin-right:auto}
+.center-head .lede{margin-left:auto;margin-right:auto}
+.medallions{grid-template-columns:repeat(5,1fr);gap:28px 14px}
+.medallion{background:none;border:0;box-shadow:none;padding:6px 4px;border-radius:0}
+.medallion .med{width:118px;height:118px;border:2px solid rgba(201,169,106,.65);background:radial-gradient(circle at 50% 38%,#1C2B3D,#0B0E14 74%);box-shadow:0 0 0 5px rgba(34,211,238,.08),0 0 26px rgba(255,107,0,.26),inset 0 0 24px rgba(34,211,238,.12)}
+.medallion .med svg{width:54px;height:54px}
+.medallion h3{text-transform:uppercase;letter-spacing:.05em;font-size:.95rem}
+.medallion p{display:none}
+@media (max-width:900px){.medallions{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.medallions{grid-template-columns:repeat(2,1fr)}.medallion .med{width:104px;height:104px}}
+.real-grid{display:grid;grid-template-columns:.82fr 1.45fr 1.3fr;gap:28px;align-items:start}
+.room-tabs{display:inline-flex;flex-wrap:wrap;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:4px 0 22px}
+.room-tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.room-tabs button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+.real-stats{display:flex}
+.real-stats div{padding:2px 18px;border-left:1px solid var(--line)}
+.real-stats div:first-child{padding-left:0;border-left:0}
+.real-stats b{display:block;font-size:1.5rem;color:var(--gold-2);font-weight:900}
+.real-stats span{font-size:.78rem;color:var(--muted)}
+.real-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.real-cards figure{margin:0}
+.real-cards img{width:100%;aspect-ratio:3/4.1;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-soft);border:1px solid var(--line)}
+.real-cards figcaption{text-align:center;margin-top:10px;font-weight:800;letter-spacing:.14em;font-size:.82rem}
+.real-link{display:inline-flex;margin-top:14px;background:none;border:0;color:var(--gold-2);font:inherit;font-weight:800;letter-spacing:.07em;cursor:pointer;padding:8px 0;text-transform:uppercase;font-size:.86rem}
+@media (max-width:1000px){.real-grid{grid-template-columns:1fr}.real-cards{max-width:660px}}
+.methode-grid{display:grid;grid-template-columns:.85fr 2.15fr;gap:30px;align-items:start}
+.methode-head{text-align:center;margin-bottom:20px}
+.methode-head .kicker::after{margin-left:auto;margin-right:auto}
+.methode-vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.methode-vids .vid .num{position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-weight:900;font-size:.8rem;padding:5px 10px;border-radius:8px;box-shadow:var(--glow)}
+.methode-vids .vid h3{text-transform:uppercase;letter-spacing:.05em;font-size:.98rem}
+@media (max-width:1000px){.methode-grid{grid-template-columns:1fr}.methode-vids{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.methode-vids{grid-template-columns:1fr}}
+.devis-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:38px;align-items:center}
+.devis-check{list-style:none;margin:22px 0 0;padding:0}
+.devis-check li{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:600}
+.devis-check li i{font-style:normal;width:26px;height:26px;flex:none;border:1.5px solid var(--neon);color:var(--neon-2);border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.devis-panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(201,169,106,.35);border-radius:20px;padding:28px;box-shadow:var(--shadow),0 18px 50px rgba(255,107,0,.15)}
+.devis-panel h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:.05em}
+.devis-panel .sub2{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.fineprint{font-size:.75rem;color:var(--muted);text-align:center;margin:12px 0 0}
+@media (max-width:900px){.devis-grid{grid-template-columns:1fr}}
+.foot-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
+.foot-trades{margin-top:8px;font-size:.8rem;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center}
+.foot-right{text-align:right}
+.foot-right a{color:var(--ink);text-decoration:none;font-weight:700}
+.soc{width:36px;height:36px;border:1px solid #3A3C46;border-radius:50%;display:inline-grid;place-items:center;color:var(--gold-2);text-decoration:none;font-weight:900;font-size:.85rem;margin-left:6px}
+.soc svg{width:17px;height:17px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}.foot-right{text-align:left}.foot-trades{justify-content:flex-start}}
+@media (max-width:640px){
+  .hero .inner{padding:48px 0 56px}
+  section{padding:52px 0}
+  form.grid{grid-template-columns:1fr}
+  .devis{padding:28px 22px}
+  .ba{aspect-ratio:4/3.4}
+  .nav nav{display:none}
+  .logo-img{height:46px}
+  .tbl-wrap{overflow-x:visible}
+  .tbl thead{display:none}
+  .tbl td{display:block;border-bottom:0;padding:4px 10px}
+  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="loginGate" style="position:fixed;inset:0;z-index:200;background:#0d0f12;display:flex;align-items:center;justify-content:center;padding:20px">
+  <form id="loginForm" style="background:#171a20;border:1px solid #2a2e37;border-radius:16px;padding:28px;max-width:360px;width:100%">
+    <img src="asset-02.png" alt="Travauzia" style="height:44px;width:auto;display:block;margin:0 auto 10px">
+    <h1 style="text-align:center;font-size:1.15rem;margin:0 0 4px">Application artisan</h1>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 18px">Réservée à l'entrepreneur Travauzia.</p>
+    <label style="display:block;margin-bottom:12px;font-size:.85rem">Identifiant<input id="loginId" type="text" value="travauzia" autocomplete="username" style="width:100%;margin-top:4px"></label>
+    <label style="display:block;margin-bottom:18px;font-size:.85rem">Code d'accès<input id="loginCode" type="password" value="artisan" autocomplete="current-password" style="width:100%;margin-top:4px"></label>
+    <button class="btn btn-neon" type="submit" style="width:100%">Ouvrir mon application</button>
+    <p class="mini" id="loginMsg" role="alert" style="margin-top:10px"></p>
+  </form>
+</div>
+
+
+<div id="welcomeModel" style="position:fixed;inset:0;z-index:150;background:#0d0f12;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto">
+  <div style="background:#171a20;border:1px solid #2a2e37;border-radius:16px;padding:26px;max-width:520px;width:100%">
+    <img src="asset-02.png" alt="Travauzia" style="height:42px;width:auto;display:block;margin:0 auto 8px">
+    <h1 style="text-align:center;font-size:1.2rem;margin:0 0 4px">Bienvenue dans votre application Travauzia</h1>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 6px">Elle transforme la photo d'une pièce <strong>avant</strong> nettoyage en image <strong>après</strong> nettoyage, puis vous composez le devis.</p>
+    <p style="text-align:center;font-size:.95rem;margin:10px 0 14px"><strong>Choisissez votre modèle de génération</strong> (open source, gratuit) :</p>
+    <div style="display:grid;gap:10px">
+      <button type="button" class="app-card" data-choix-modele="qwen" style="text-align:left;cursor:pointer;width:100%">
+        <strong>✨ Qwen Image Edit</strong> <span style="color:var(--neon,#22d3ee);font-size:.8rem">RECOMMANDÉ</span><br>
+        <span class="mini">Le plus rapide et le plus fidèle à la pièce d'origine. Idéal au quotidien.</span>
+      </button>
+      <button type="button" class="app-card" data-choix-modele="flux" style="text-align:left;cursor:pointer;width:100%">
+        <strong>🎨 FLUX.1 Kontext Dev</strong><br>
+        <span class="mini">Par Black Forest Labs. Très bon sur les textures et les matériaux.</span>
+      </button>
+      <button type="button" class="app-card" data-choix-modele="qwen2511" style="text-align:left;cursor:pointer;width:100%">
+        <strong>🚀 Qwen Image Edit 2511</strong><br>
+        <span class="mini">La version la plus récente de Qwen. Parfois un peu plus lente.</span>
+      </button>
+    </div>
+    <p class="mini" style="text-align:center;margin-top:14px">Vous pourrez changer de modèle à tout moment (bouton « 🤖 Modèle IA » en haut), et même choisir projet par projet.</p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="#projets" data-go="projets" aria-label="Travauzia — application artisan">
+      <img class="brand-logo" src="asset-02.png" alt="Travauzia">
+      <span class="brand-word">TRAVAUZIA<small>APPLICATION ARTISAN</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Application artisan">
+      <button type="button" data-go="projets">📁 Projets</button>
+      <button type="button" data-go="generer">✨ Générer l'après</button>
+      <button type="button" data-go="devis">🧮 Devis &amp; factures</button>
+      <button type="button" data-go="achats">🧾 Achats</button>
+      <button type="button" data-go="dashboard">📊 Dashboard</button>
+      <button type="button" id="navModele">🤖 Modèle IA</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section id="projets" data-page="projets">
+  <div class="wrap">
+    <p class="kicker">Mes chantiers clients</p>
+    <h2>Projets</h2>
+    <p style="color:var(--muted);max-width:680px">Créez le projet, ajoutez la photo <strong>avant</strong>, générez l'<strong>après</strong> avec le modèle open source de votre choix, puis composez le devis du projet.</p>
+    <form id="projetForm" class="app-card" style="display:grid;gap:12px;max-width:640px">
+      <div class="grid2">
+        <label>Nom du client<input id="pNom" required placeholder="Ex. : Mme Dupont"></label>
+        <label>Téléphone<input id="pTel" type="tel" placeholder="06 00 00 00 00"></label>
+      </div>
+      <label>Adresse du chantier<input id="pAdresse" placeholder="N°, rue, ville"></label>
+      <label>E-mail du client<input id="pEmail" type="email" placeholder="client@exemple.fr"></label>
+      <div class="grid2">
+        <label>Pièce
+          <select id="pPiece"><option>Salon</option><option>Cuisine</option><option>Salle de bain</option><option>Chambre</option><option>Salle à manger</option><option>Bureau</option><option>Entrée / couloir</option><option>Autre pièce</option></select></label>
+        <label>Type de travaux
+          <select id="pTravaux"><option>Nettoyage complet</option><option>Remise en état après travaux</option><option>Bureaux &amp; commerces</option><option>Vitres</option><option>Sols</option><option>Après chantier</option><option>Autre</option></select></label>
+      </div>
+      <button class="btn btn-neon" type="submit">➕ Créer le projet</button>
+      <p class="mini" id="projetMsg" role="status"></p>
+    </form>
+    <div id="projetsList" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section id="generer" data-page="generer" hidden>
+  <div class="wrap">
+    <p class="kicker">Intelligence artificielle open source</p>
+    <h2>Générer l'après d'une pièce</h2>
+    <p style="color:var(--muted);max-width:680px">Une photo « avant », un modèle au choix, et l'image « après » travaux apparaît. Vous pouvez ensuite la ranger dans un projet et composer le devis.</p>
+    <div class="app-card" style="max-width:760px">
+      <label style="display:block;margin-bottom:12px">Modèle de génération (open source)
+        <select id="gModele" style="width:100%;margin-top:4px">
+          <option value="qwen">Qwen Image Edit — rapide, recommandé</option>
+          <option value="flux">FLUX.1 Kontext Dev — Black Forest Labs</option>
+          <option value="qwen2511">Qwen Image Edit 2511 — le plus récent</option>
+        </select></label>
+      <label style="display:block;margin-bottom:12px">Type de travaux
+        <select id="gTravaux" style="width:100%;margin-top:4px">
+          <option>Nettoyage complet</option><option>Remise en état après travaux</option><option>Bureaux &amp; commerces</option><option>Vitres</option><option>Sols</option><option>Après chantier</option><option>Autre</option>
+        </select></label>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <label class="shot">Avant<input type="file" accept="image/*" capture="environment" id="gFile" hidden><span class="shot-box big" id="gAvantBox">📸<br>Prendre une photo<br>ou en choisir une<br><strong>AVANT travaux</strong></span></label>
+        <div class="shot"><span style="font-size:.8rem;color:var(--muted)">Après</span><span class="shot-box big" id="gApresBox">✨<br>L'image générée<br>apparaîtra ici<br><strong>APRÈS travaux</strong></span></div>
+      </div>
+      <div id="gCompare" style="margin-top:12px"></div>
+      <button class="btn btn-neon" type="button" id="gBtn" style="width:100%;margin-top:14px">✨ Générer l'après</button>
+      <p class="mini" id="gMsg" role="status" style="margin-top:8px">La génération prend en général 30 secondes à 3 minutes selon le modèle et l'attente.</p>
+      <div id="gSaveRow" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <select id="gProjetSel" style="flex:1;min-width:200px" aria-label="Projet de destination"></select>
+        <button class="btn btn-ghost" type="button" id="gSave">💾 Ranger l'après dans ce projet</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="devis" data-page="devis" hidden>
+  <div class="wrap">
+    <p class="kicker">Devis gratuit pour le client</p>
+    <h2>Composer un devis</h2>
+    <div class="app-card" style="max-width:760px">
+      <label style="display:block;margin-bottom:10px">Projet (optionnel)<select id="qProjet" style="width:100%;margin-top:4px"></select></label>
+      <div class="grid2">
+        <label>Nom du client<input id="qNom" placeholder="Ex. : Mme Dupont"></label>
+        <label>Téléphone<input id="qTel" type="tel" placeholder="06 00 00 00 00"></label>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <label>Pièce concernée
+          <select id="qPiece"><option>Salon</option><option>Cuisine</option><option>Salle de bain</option><option>Chambre</option><option>Salle à manger</option><option>Bureau</option><option>Entrée / couloir</option><option>Toute la surface</option></select></label>
+        <label>Budget max du client (€, optionnel)<input id="qBudget" type="number" min="0" step="0.01" placeholder="Ex. : 1 500"></label>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <label>Longueur (m)<input id="qLong" type="number" min="0" step="0.1" placeholder="Ex. : 5"></label>
+        <label>Hauteur / largeur (m)<input id="qHaut" type="number" min="0" step="0.1" placeholder="Ex. : 4"></label>
+      </div>
+      <p class="mini" id="qSurface" style="margin:8px 0">Surface à couvrir : —</p>
+      <label style="display:block">Produit Clipia Stick<select id="qProduit" style="width:100%;margin-top:4px"></select></label>
+      <p class="mini" id="qProdInfo" style="margin:6px 0"></p>
+      <div class="grid2">
+        <label>Quantité (lots)<input id="qQte" type="number" min="1" step="1" value="1"></label>
+        <label>Pose — coût interne (optionnel, en €)<input id="qPose" type="number" min="0" step="0.01" placeholder="Ex. : 200"></label>
+      </div>
+      <button class="btn btn-ghost" type="button" id="qAdd" style="width:100%;margin-top:12px;color:#fff">➕ Ajouter ce produit au devis</button>
+      <div id="qLines" style="margin-top:12px"></div>
+      <p id="qTotal" style="font-weight:700;margin:12px 0 4px">Total client : 0,00 €</p>
+      <p class="mini" id="qBudgetEtat"></p>
+      <button class="btn btn-neon" type="button" id="qCreate" style="width:100%;margin-top:8px">Créer le devis et l'envoyer au dashboard</button>
+      <p class="mini" id="qMsg" role="status"></p>
+    </div>
+    <h3 style="margin-top:28px">Mes devis &amp; factures</h3>
+    <div id="devisList"></div>
+  </div>
+</section>
+
+<section id="achats" data-page="achats" hidden>
+  <div class="wrap">
+    <p class="kicker">Suivi des achats</p>
+    <h2>Achats matériaux</h2>
+    <form id="achatForm" class="app-card" style="display:grid;gap:12px;max-width:640px">
+      <label>Article<input id="acArticle" required placeholder="Ex. : Colle carrelage 25 kg"></label>
+      <div class="grid2">
+        <label>Magasin<input id="acMagasin" list="magasinsListe" placeholder="Ex. : Leroy Merlin"><datalist id="magasinsListe"></datalist></label>
+        <label>Quantité<input id="acQte" type="number" min="1" step="1" value="1"></label>
+      </div>
+      <div class="grid2">
+        <label>Prix (€)<input id="acPrix" type="number" min="0" step="0.01" required placeholder="Ex. : 24,90"></label>
+        <label>Prix par<input id="acPar" placeholder="Ex. : le sac, le m², la pièce"></label>
+      </div>
+      <button class="btn btn-neon" type="submit">➕ Ajouter l'achat</button>
+      <p class="mini" id="achatMsg" role="status"></p>
+    </form>
+    <div id="achatsList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="dashboard" data-page="dashboard" hidden>
+  <div class="wrap">
+    <p class="kicker">Vue d'ensemble</p>
+    <h2>Dashboard</h2>
+    <div class="grid3" id="dashCards"></div>
+    <div class="app-card" style="margin-top:16px">
+      <h3 style="margin-top:0">📬 Devis à relancer</h3>
+      <div id="dashRelances"><p class="mini">Aucun devis à relancer.</p></div>
+    </div>
+    <div class="app-card" style="margin-top:16px">
+      <h3 style="margin-top:0">🏬 Magasins les plus proches du chantier</h3>
+      <label style="display:block;max-width:420px">Adresse ou ville du chantier<input id="dashZone" placeholder="Ex. : Flize (08160)"></label>
+      <p class="mini">Adresses indicatives autour de Flize / Charleville-Mézières / Sedan — vérifiez les horaires avant de partir.</p>
+      <div id="dashMagasins"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p class="mini">Travauzia — application artisan · Projets, génération d'après par IA open source, devis et factures au même endroit.</p>
+  </div>
+</footer>
+
+<script>/* ===== Travauzia — Application artisan v2 =====
+   Parcours : photo avant -> génération de l'après (modèles open source) -> devis.
+   Base partagée Supabase « travauzia » ; repli local si le réseau est absent. */
+var SB_URL = 'https://gorrjoupdqofmrfolfaj.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvcnJqb3VwZHFvZm1yZm9sZmFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2OTYyNzIsImV4cCI6MjExNDI3MjI3Mn0.hYmbwH8dJX4yXVOPSYFRXxCeHGORE7XL0AXzzFjCfrk';
+var FN_URL = SB_URL + '/functions/v1/qwen-apres';
+var MARGE = 2; /* prix client = coût ÷ 0,5 */
+var STICK = [{"n": "Panneaux muraux 3D marbre noir et or — lot de 20 pièces", "c": "murs", "p": 41.99, "v": 3.6}, {"n": "Lames de sol vinyle grain de bois — lot de 36 pièces (5,02 m²)", "c": "sol", "p": 55.37, "v": 5.02}, {"n": "Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces (5,00 m²)", "c": "sol", "p": 60.19, "v": 5.0}, {"n": "Lames de sol vinyle imitation bois — lot de 50 pièces (3,48 m²)", "c": "sol", "p": 46.26, "v": 3.48}, {"n": "Carreaux de sol vinyle aspect bois 45 × 15 cm — lots de 20 ou 40 pièces", "c": "sol", "p": 20.1, "v": 1.35}, {"n": "Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces (10,07 m²)", "c": "sol", "p": 112.85, "v": 10.07}, {"n": "Planches de sol vinyle aspect bois — lots de 18 ou 36 pièces", "c": "sol", "p": 34.3, "v": 2.5}, {"n": "Carreaux de sol vinyle bois blanc et gris — lot de 20 pièces (7,2 m²)", "c": "sol", "p": 33.04, "v": 7.2}, {"n": "Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)", "c": "sol", "p": 55.37, "v": 5.02}, {"n": "Carreaux de sol vinyle 30 × 30 cm — lot de 20 pièces (1,8 m²)", "c": "sol", "p": 34.01, "v": 1.8}, {"n": "Papier peint 3D autocollant effet bois — lots de 3 ou 6 rouleaux", "c": "murs", "p": 41.99, "v": null}, {"n": "Panneaux muraux 3D PVC blanc — lot de 20 pièces (1,8 m²)", "c": "murs", "p": 30.9, "v": 1.8}, {"n": "Panneaux muraux 3D texture brique — lots de 10, 20 ou 50 pièces", "c": "murs", "p": 54.15, "v": 0.9}, {"n": "Film adhésif PVC blanc fini céramique — 500 × 61 cm (3,05 m²)", "c": "plans", "p": 41.99, "v": 3.05}, {"n": "Papier contact marbre pour plan de travail — 45 cm × 3 m (1,35 m²)", "c": "plans", "p": 36.2, "v": 1.35}, {"n": "Kit d'outils professionnel pour pose de papier peint et revêtements adhésifs", "c": "outils", "p": 20.93, "v": null}, {"n": "Kit de lissage pour papier peint autocollant et films vinyle", "c": "outils", "p": 7.69, "v": null}, {"n": "Ensemble de 4 outils pour papier peint — grattoir rouge inclus", "c": "outils", "p": 9.21, "v": null}, {"n": "Kit revêtement de sol époxy décoratif effet marbre", "c": "enduits", "p": 57.97, "v": null}, {"n": "Enduit décoratif coloré effet sable", "c": "enduits", "p": 31.05, "v": null}, {"n": "Pigment sable coloré bleu pour époxy", "c": "enduits", "p": 33.1, "v": null}, {"n": "Pigment époxy blanc", "c": "enduits", "p": 33.59, "v": null}, {"n": "Gel nettoyant toilettes parfum gardénia — lot de 2 boîtes", "c": "entretien", "p": 13.02, "v": null}, {"n": "Colle de construction forte et résistante à l'eau — 260 ml", "c": "entretien", "p": 15.16, "v": null}, {"n": "Nettoyeur vapeur portable — 17 accessoires", "c": "entretien", "p": 60.12, "v": null}, {"n": "Pulvérisateur électrique portable sans fil 5 L — 3 buses", "c": "entretien", "p": 37.72, "v": null}, {"n": "Kit revêtement de sol époxy métallique autonivelant — 3 kg, gris clair", "c": "reagreage", "p": 80.04, "v": null}, {"n": "Enduit de rebouchage prêt à l'emploi", "c": "reagreage", "p": 29.82, "v": null}, {"n": "Ciment blanc — joints et réparations", "c": "reagreage", "p": 13.5, "v": null}, {"n": "Kit de sol époxy autonivelant", "c": "reagreage", "p": 72.81, "v": null}, {"n": "Lingettes nettoyantes parfumées — lot de 5 paquets de 30 (150 lingettes)", "c": "entretien", "p": 10.44, "v": null}, {"n": "Lingettes microfibre en rouleau — lot de 50 pièces (20 × 20 cm)", "c": "entretien", "p": 9.87, "v": null}, {"n": "Rouleau de sol PVC adhésif motif bois — 50 cm × 10 m", "c": "sol", "p": 33.04, "v": 5.0}, {"n": "Rouleau de sol PVC adhésif motif marbre — 60 cm × 10 m", "c": "sol", "p": 34.01, "v": 6.0}, {"n": "Rouleau de sol PVC adhésif motif bois épais — 50 × 1000 cm", "c": "sol", "p": 55.37, "v": 5.0}, {"n": "Rouleau de sol PVC adhésif motif marbre épais — 40 × 1000 cm", "c": "sol", "p": 27.57, "v": 4.0}, {"n": "Rouleau de sol PVC adhésif motif marbre — 40 cm × 10 m", "c": "sol", "p": 19.14, "v": 4.0}, {"n": "Film adhésif marbre noir et blanc pour meubles et placards", "c": "plans", "p": 7.31, "v": null}, {"n": "Papier adhésif marbre à lignes noires et blanches — 40 cm × 5 m", "c": "plans", "p": 6.5, "v": 2.0}, {"n": "Papier contact adhésif imitation marbre pour meubles — 40 cm × 3 m", "c": "plans", "p": 8.93, "v": 1.2}, {"n": "Autocollants muraux imitation carrelage marbre — lot de 100 pièces", "c": "murs", "p": 19.33, "v": null}, {"n": "Panneaux muraux PVC effet marbre 60 × 60 cm — lot de 2 packs", "c": "murs", "p": 30.9, "v": null}, {"n": "Panneaux muraux adhésifs 3D PVC texture marbre — 30 × 60 cm", "c": "murs", "p": 10.79, "v": null}, {"n": "Rouleau de sol adhésif marbre imitation carrelage", "c": "sol", "p": 13.64, "v": null}, {"n": "Carreaux de sol autocollants PVC imitation bois — 30 × 30 cm", "c": "sol", "p": 48.55, "v": null}, {"n": "Feuille autocollante de rénovation portes et meubles — largeur 45 cm, décor bois châtaignier", "c": "plans", "p": 12.17, "v": null}, {"n": "Film de rénovation meubles imitation bois — lot de 3 rouleaux 40 cm × 3 m", "c": "plans", "p": 41.99, "v": 3.6}, {"n": "Perceuse-visseuse sans fil avec lampe de travail", "c": "outils", "p": 31.88, "v": null}, {"n": "Perceuse-visseuse sans fil — couple réglable, lumière LED, boîte de transport", "c": "outils", "p": 31.22, "v": null}, {"n": "Feuille de rénovation stratifié chêne — largeur 90 cm, 210 microns", "c": "plans", "p": 17.67, "v": null}, {"n": "Panneaux muraux PVC 3D effet carrelage — 30 × 30 cm, à peler et coller", "c": "murs", "p": 37.27, "v": null}, {"n": "Carreaux muraux adhésifs motif marbre — lot de 42 pièces", "c": "murs", "p": 38.98, "v": null}, {"n": "Dalles de sol vinyle PVC effet bois — longues planches autocollantes", "c": "sol", "p": 35.77, "v": null}, {"n": "Aspirateur portable sans fil — maison et voiture", "c": "entretien", "p": 16.11, "v": null}, {"n": "Papier peint autocollant imitation bois — lot de 2 rouleaux 40 cm × 3 m", "c": "plans", "p": 27.51, "v": 2.4}, {"n": "Nettoyeur vapeur haute pression 4,5 bar — multi-surfaces portable", "c": "entretien", "p": 37.9, "v": null}, {"n": "Panneaux muraux PVC effet carrelage — à peler et coller, étanches", "c": "murs", "p": 39.84, "v": null}, {"n": "Kit d'accessoires de bricolage — 49+1 pièces", "c": "outils", "p": 27.51, "v": null}, {"n": "Ruban adhésif double face nano transparent", "c": "indispensables", "p": 8.23, "v": null}, {"n": "Perceuse sans fil avec kit 24 pièces", "c": "outils", "p": 30.7, "v": null}, {"n": "Carreaux muraux autocollants aspect marbre — lot de 21", "c": "murs", "p": 33.82, "v": null}, {"n": "Panneaux muraux bois 3D en mousse — lot de 3 rouleaux", "c": "murs", "p": 41.99, "v": null}, {"n": "Dalles de terrasse extérieures en bois à emboîter", "c": "sol", "p": 59.7, "v": null}, {"n": "Carreaux de sol autocollants PVC aspect marbre", "c": "sol", "p": 44.48, "v": null}, {"n": "Panneaux muraux 3D PVC fleur blanche 30 × 30 cm", "c": "murs", "p": 19.92, "v": null}, {"n": "Panneaux muraux autocollants PVC carreaux de marbre", "c": "murs", "p": 41.99, "v": null}, {"n": "Film autocollant comptoir cuisine effet marbre", "c": "plans", "p": 25.82, "v": null}, {"n": "Film PVC rénovation meubles de cuisine", "c": "plans", "p": 16.51, "v": null}, {"n": "Perceuse sans fil 21V 45 Nm avec 2 batteries et étui", "c": "outils", "p": 27.76, "v": null}, {"n": "Télémètre laser 100 m rechargeable USB", "c": "outils", "p": 28.53, "v": null}, {"n": "Aspirateur sans fil 3-en-1 rechargeable", "c": "entretien", "p": 87.79, "v": null}, {"n": "Peinture de protection élastique", "c": "enduits", "p": 30.76, "v": null}, {"n": "Kit d'auto-nivellement pour sols", "c": "reagreage", "p": 67.02, "v": null}, {"n": "Revêtement de sol vinyle PVC autocollant — 54 pièces", "c": "sol", "p": 63.74, "v": 4.8}, {"n": "Niveau laser auto-nivelant", "c": "outils", "p": 60.21, "v": null}, {"n": "Kit d'installation de revêtement de sol avec espaceurs", "c": "outils", "p": 35.15, "v": null}, {"n": "Kit d'installation de sol stratifié — 63 pièces", "c": "outils", "p": 42.15, "v": null}, {"n": "Stickers muraux auto-adhésifs motif marbre 3D — lot de 50", "c": "murs", "p": 27.08, "v": null}, {"n": "Papier peint auto-adhésif brillant imitation marbre 30 × 30 cm — lot de 50", "c": "murs", "p": 41.99, "v": null}, {"n": "Dalles de sol vinyle auto-adhésives imitation bois 30 × 30 cm", "c": "sol", "p": 55.92, "v": null}, {"n": "Film laminé auto-adhésif portes et meubles décor chêne — 45 cm", "c": "plans", "p": 12.17, "v": null}, {"n": "Feuille de rénovation auto-adhésive meubles décor chêne — 45 cm", "c": "plans", "p": 12.17, "v": null}, {"n": "Perceuse à percussion sans fil avec 2 batteries et accessoires", "c": "outils", "p": 40.81, "v": null}, {"n": "Mini ponceuse à bande sans fil 20V — 12 bandes abrasives", "c": "outils", "p": 33.29, "v": null}, {"n": "Nettoyeur haute pression sans fil 21V — 2 batteries", "c": "entretien", "p": 46.59, "v": null}];
+var MAGASINS = [
+  { nom:'Point.P', ville:'Flize', cp:'08160', dist:'sur place', fort:'Matériaux lourds, placo, ciment, livraison chantier' },
+  { nom:'Leroy Merlin', ville:'Charleville-Mézières', cp:'08000', dist:'≈ 10 min', fort:'Peinture, sols, cuisine et salle de bain, retrait 2 h' },
+  { nom:'Castorama', ville:'Charleville-Mézières', cp:'08000', dist:'≈ 10 min', fort:'Électricité, plomberie, outillage' },
+  { nom:'Gedimat', ville:'Villers-Semeuse', cp:'08000', dist:'≈ 12 min', fort:'Bois, menuiserie, matériaux de gros œuvre' },
+  { nom:'Brico Dépôt', ville:'Sedan', cp:'08200', dist:'≈ 20 min', fort:'Prix bas sur carrelage, sanitaires et placo' },
+  { nom:'Brico Dépôt', ville:'Rethel', cp:'08300', dist:'≈ 35 min', fort:'Prix bas sur carrelage, sanitaires et placo' },
+  { nom:'Leroy Merlin', ville:'Reims', cp:'51100', dist:'≈ 55 min', fort:'Grand stock, showroom cuisine et salle de bain' },
+  { nom:'ManoMano (en ligne)', ville:'Livraison chantier', cp:'', dist:'24-72 h', fort:'Comparaison large, outillage et consommables' }
+];
+var CATS = { sol:'Sols', murs:'Murs', plans:'Plans de travail', outils:'Outils', enduits:'Enduits', reagreage:'Réagréage', entretien:'Entretien', indispensables:'Les Indispensables' };
+var S = { projets: [], devis: [], achats: [] };
+
+function $(id){ return document.getElementById(id); }
+function eur(n){ return (Math.round((+n||0)*100)/100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function uid(p){ return p + Date.now() + Math.floor(Math.random()*1e4); }
+function saveApp(){ try{ localStorage.setItem('travauzia_app_v2', JSON.stringify(S)); }catch(e){} }
+function loadApp(){ try{ var d = JSON.parse(localStorage.getItem('travauzia_app_v2')||'null'); if(d){ S.projets=d.projets||[]; S.devis=d.devis||[]; S.achats=d.achats||[]; } }catch(e){} }
+
+/* ---------- Supabase ---------- */
+function sbReq(method, path, body){
+  var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY, 'Content-Type': 'application/json' };
+  if(method === 'POST') h['Prefer'] = 'return=representation';
+  return fetch(SB_URL + '/rest/v1/' + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+    .then(function(r){ if(!r.ok) throw new Error('sb '+r.status); return r.status === 204 ? null : r.json(); });
+}
+function sbPushProjet(p){ sbReq('POST', 'travauzia_projets', { id: p.id, nom: p.nom, adresse: p.adresse, tel: p.tel, email: p.email, piece: p.piece, travaux: p.travaux, produits: p.produits||[] }).then(function(rows){ if(rows && rows[0]) p.sbid = rows[0].id; saveApp(); }).catch(function(){}); }
+function sbPushDoc(d){ sbReq('POST', 'travauzia_docs', { nom: d.nom, tel: d.tel, travaux: d.travaux, detail: d.detail, montant: d.montant, statut: d.statut, facture: d.facture }).then(function(rows){ if(rows && rows[0]) d.sbid = rows[0].id; saveApp(); }).catch(function(){}); }
+function sbPatchDoc(d, patch){ if(!d.sbid) return; sbReq('PATCH', 'travauzia_docs?id=eq.'+encodeURIComponent(d.sbid), patch).catch(function(){}); }
+function sbPushAchat(a){ sbReq('POST', 'travauzia_achats', { article: a.article, magasin: a.magasin, qte: a.qte, prix: a.prix, par: a.par, total: a.total }).then(function(rows){ if(rows && rows[0]) a.sbid = rows[0].id; saveApp(); }).catch(function(){}); }
+function sbLoad(){
+  sbReq('GET', 'travauzia_projets?select=*&order=created_at.desc&limit=100').then(function(rows){
+    (rows||[]).forEach(function(r){
+      if(!S.projets.some(function(p){ return p.id === r.id; }))
+        S.projets.push({ id: r.id, sbid: r.id, nom: r.nom||'', adresse: r.adresse||'', tel: r.tel||'', email: r.email||'', piece: r.piece||'', travaux: r.travaux||'', avant: null, apres: null, cmp: 50, produits: r.produits||[] });
+    });
+    saveApp(); renderProjets(); fillProjetSelects(); majZone();
+  }).catch(function(){});
+  sbReq('GET', 'travauzia_docs?select=*&order=created_at.desc&limit=100').then(function(rows){
+    (rows||[]).forEach(function(r){
+      if(!S.devis.some(function(d){ return d.sbid === r.id; }))
+        S.devis.unshift({ id: uid('d'), sbid: r.id, nom: r.nom||'', tel: r.tel||'', travaux: r.travaux||'', detail: r.detail||'', montant: r.montant||0, statut: r.statut||'En cours', facture: r.facture||null, date: '' });
+    });
+    saveApp(); renderDevis(); renderDash();
+  }).catch(function(){});
+  sbReq('GET', 'travauzia_achats?select=*&order=created_at.desc&limit=100').then(function(rows){
+    (rows||[]).forEach(function(r){
+      if(!S.achats.some(function(a){ return a.sbid === r.id; }))
+        S.achats.unshift({ id: uid('a'), sbid: r.id, article: r.article||'', magasin: r.magasin||'', qte: r.qte||1, prix: r.prix||0, par: r.par||'', total: r.total||0 });
+    });
+    saveApp(); renderAchats(); renderDash();
+  }).catch(function(){});
+}
+
+/* ---------- Navigation ---------- */
+function goPage(name){
+  document.querySelectorAll('[data-page]').forEach(function(s){ s.hidden = s.getAttribute('data-page') !== name; });
+  document.querySelectorAll('#mainNav [data-go]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-go') === name); });
+  if(location.hash !== '#'+name) history.replaceState(null, '', '#'+name);
+  window.scrollTo(0, 0);
+  if(name === 'dashboard') renderDash();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ goPage(b.getAttribute('data-go')); $('mainNav').classList.remove('open'); $('burger').setAttribute('aria-expanded','false'); }); });
+$('burger').addEventListener('click', function(){ var n = $('mainNav'); var open = n.classList.toggle('open'); $('burger').setAttribute('aria-expanded', open ? 'true' : 'false'); });
+
+/* ---------- Connexion ---------- */
+if(sessionStorage.getItem('travauzia_gate') === '1') $('loginGate').style.display = 'none';
+$('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!$('loginId').value.trim() || !$('loginCode').value.trim()){ $('loginMsg').textContent = '⚠️ Renseignez l\u2019identifiant et le code.'; return; }
+  sessionStorage.setItem('travauzia_gate', '1');
+  $('loginGate').style.display = 'none';
+});
+
+/* ---------- Génération de l'après (modèles open source) ---------- */
+function promptPour(travaux){
+  var spec = {
+    'Remise en état après travaux': 'Clean this space after renovation works: remove all construction dust, paint marks and debris, every surface spotless, ready to live in.',
+    'Après chantier': 'Clean this space after construction works: remove all dust, debris and marks, every surface spotless, ready to use.',
+    'Bureaux & commerces': 'Deep clean this professional space: spotless work areas, clean shiny floor, bright and tidy, ready to welcome clients.',
+    'Vitres': 'Clean all windows and glass until crystal clear and streak-free, the whole room bright and spotless.',
+    'Sols': 'Deep clean and polish the floor until it shines like new, all stains and dirt removed, room tidy and fresh.'
+  }[travaux] || 'Deep clean this space completely: spotless clean surfaces, polished shiny floor, dust-free, fresh and bright, everything cleaned, tidied and sanitized.';
+  return spec + ' Keep the same room layout, furniture positions, camera angle and perspective. The result must look like a real photograph of the same space after professional cleaning. Photorealistic.';
+}
+function reduireDataUrl(dataUrl, maxDim){
+  return new Promise(function(resolve){
+    var img = new Image();
+    img.onload = function(){
+      var s = Math.min(1, maxDim / Math.max(img.width, img.height));
+      if(s >= 1){ resolve(dataUrl); return; }
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.9));
+    };
+    img.onerror = function(){ resolve(dataUrl); };
+    img.src = dataUrl;
+  });
+}
+function genererApres(dataUrlAvant, modele, travaux){
+  return reduireDataUrl(dataUrlAvant, 1024).then(function(reduite){
+    return fetch(FN_URL, { method: 'POST', headers: { 'Authorization': 'Bearer ' + SB_KEY, 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ photo: { data: reduite.split(',')[1], type: 'image/jpeg' }, prompt: promptPour(travaux), modele: modele || 'qwen' }) });
+  }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+  .then(function(res){
+    if(!res.ok || !res.j.image) throw new Error((res.j && res.j.erreur) || 'La génération a échoué, réessayez.');
+    return 'data:' + (res.j.type || 'image/png') + ';base64,' + res.j.image;
+  });
+}
+function lireFichier(input){
+  return new Promise(function(resolve, reject){
+    var f = input.files && input.files[0];
+    if(!f){ reject(new Error('Aucune photo choisie.')); return; }
+    var r = new FileReader();
+    r.onload = function(){ resolve(r.result); };
+    r.onerror = function(){ reject(new Error('Photo illisible.')); };
+    r.readAsDataURL(f);
+  });
+}
+function compareHTML(avant, apres, v){
+  v = v == null ? 50 : v;
+  return '<div class="cmp-wrap" style="position:relative;border-radius:10px;overflow:hidden">'
+    + '<img src="' + avant + '" alt="Avant" style="width:100%;display:block">'
+    + '<img class="cmp-apres" src="' + apres + '" alt="Après" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 ' + v + '%")">'
+    + '<span style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">AVANT</span>'
+    + '<span style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">APRÈS</span></div>'
+    + '<input type="range" class="cmp-range" min="0" max="100" value="' + v + '" style="width:100%" aria-label="Comparer avant / après">';
+}
+document.addEventListener('input', function(e){
+  if(e.target.classList && e.target.classList.contains('cmp-range')){
+    var wrap = e.target.previousElementSibling;
+    var img = wrap && wrap.querySelector('.cmp-apres');
+    if(img) img.style.clipPath = 'inset(0 0 0 ' + e.target.value + '%)';
+    var idx = e.target.getAttribute('data-pj-cmp');
+    if(idx != null && S.projets[+idx]){ S.projets[+idx].cmp = +e.target.value; saveApp(); }
+  }
+});
+
+/* ---------- Page Générer ---------- */
+var gAvant = null, gApres = null;
+function majBoite(box, url, label){
+  box.classList.add('filled'); box.style.backgroundImage = 'url(' + url + ')'; box.textContent = '';
+  var c = document.createElement('span'); c.className = 'cap'; c.textContent = label; box.appendChild(c);
+}
+$('gFile').addEventListener('change', function(){
+  lireFichier($('gFile')).then(function(url){ gAvant = url; gApres = null; majBoite($('gAvantBox'), url, 'AVANT · PHOTO ✓'); $('gCompare').innerHTML = ''; $('gSaveRow').style.display = 'none'; $('gMsg').textContent = 'Photo avant prête — touchez « Générer l\u2019après ».'; }).catch(function(e){ $('gMsg').textContent = '⚠️ ' + e.message; });
+});
+$('gBtn').addEventListener('click', function(){
+  if(!gAvant){ $('gMsg').textContent = '⚠️ Prenez d\u2019abord la photo « avant ».'; return; }
+  var btn = $('gBtn'); btn.disabled = true; btn.textContent = '⏳ Génération en cours…';
+  $('gMsg').textContent = 'Le modèle rénove votre pièce… laissez cet écran ouvert (30 s à 3 min).';
+  genererApres(gAvant, $('gModele').value, $('gTravaux').value).then(function(url){
+    gApres = url;
+    majBoite($('gApresBox'), url, 'APRÈS · GÉNÉRÉ ✓');
+    $('gCompare').innerHTML = compareHTML(gAvant, gApres, 50);
+    fillProjetSelects();
+    $('gSaveRow').style.display = 'flex';
+    $('gMsg').textContent = '✓ L\u2019après est généré. Comparez avec le curseur, ou rangez-le dans un projet.';
+  }).catch(function(e){ $('gMsg').textContent = '⚠️ ' + (e.message || 'La génération a échoué, réessayez.'); })
+  .finally(function(){ btn.disabled = false; btn.textContent = '✨ Générer l\u2019après'; });
+});
+$('gSave').addEventListener('click', function(){
+  var p = S.projets.find(function(x){ return x.id === $('gProjetSel').value; });
+  if(!p || !gApres){ $('gMsg').textContent = '⚠️ Créez d\u2019abord un projet dans l\u2019onglet Projets.'; return; }
+  p.avant = gAvant; p.apres = gApres; saveApp(); renderProjets();
+  $('gMsg').textContent = '✓ Après rangé dans le projet « ' + p.travaux + ' » de ' + p.nom + '. Composez son devis dans l\u2019onglet Devis.';
+});
+
+/* ---------- Projets ---------- */
+function fillProjetSelects(){
+  var opts = S.projets.map(function(p){ return '<option value="' + p.id + '">' + escHtml(p.travaux + ' — ' + p.nom) + '</option>'; }).join('');
+  var q = $('qProjet'); var cur = q.value;
+  q.innerHTML = '<option value="">— Sans projet —</option>' + opts; if(cur) q.value = cur;
+  var g = $('gProjetSel'); var curg = g.value;
+  g.innerHTML = opts || '<option value="">— Aucun projet, créez-en un —</option>'; if(curg) g.value = curg;
+}
+$('projetForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var p = { id: uid('p'), sbid: null, nom: $('pNom').value.trim(), adresse: $('pAdresse').value.trim(), tel: $('pTel').value.trim(), email: $('pEmail').value.trim(), piece: $('pPiece').value, travaux: $('pTravaux').value, avant: null, apres: null, cmp: 50, produits: [] };
+  S.projets.unshift(p); saveApp(); renderProjets(); fillProjetSelects(); sbPushProjet(p);
+  e.target.reset();
+  $('projetMsg').textContent = '✓ Projet créé — ajoutez la photo avant, puis générez l\u2019après.';
+});
+function renderProjets(){
+  var el = $('projetsList');
+  if(!S.projets.length){ el.innerHTML = '<p class="mini">Aucun projet pour le moment — créez le premier ci-dessus.</p>'; return; }
+  el.innerHTML = S.projets.map(function(p, i){
+    function frame(fr, label){
+      if(p[fr]) return '<div style="flex:1;min-width:150px"><span style="font-size:.8rem;color:var(--muted)">' + label + '</span><div style="position:relative;border-radius:10px;overflow:hidden;margin-top:4px"><img src="' + p[fr] + '" alt="' + label + '" style="width:100%;display:block"></div>'
+        + '<label class="mini-btn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Changer<input type="file" accept="image/*" capture="environment" data-pj-photo="' + fr + '" data-i="' + i + '" hidden></label></div>';
+      return '<div style="flex:1;min-width:150px"><span style="font-size:.8rem;color:var(--muted)">' + label + '</span><div class="shot-box" style="margin-top:4px">📸<br>Aucune photo<br><strong>' + label + '</strong></div>'
+        + '<label class="mini-btn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Prendre la photo<input type="file" accept="image/*" capture="environment" data-pj-photo="' + fr + '" data-i="' + i + '" hidden></label></div>';
+    }
+    var cmp = (p.avant && p.apres) ? '<div style="margin-top:12px">' + compareHTML(p.avant, p.apres, p.cmp == null ? 50 : p.cmp).replace('class="cmp-range"', 'class="cmp-range" data-pj-cmp="' + i + '"') + '</div>' : '';
+    var prods = p.produits && p.produits.length ? '<p class="mini" style="margin:10px 0 0"><strong>Produits du devis :</strong><br>' + p.produits.map(function(l){ return '• ' + escHtml(l.qte + ' × ' + l.nom) + ' (' + eur(l.total) + ')'; }).join('<br>') + '</p>' : '<p class="mini" style="margin:10px 0 0">Aucun produit rattaché — composez le devis du projet pour les ajouter.</p>';
+    return '<div class="app-card" style="margin-bottom:16px"><h3 style="margin-top:0">📁 ' + escHtml(p.travaux) + '</h3>'
+      + '<p class="mini" style="margin:0 0 4px"><strong>' + escHtml(p.nom) + '</strong>' + (p.adresse ? ' · ' + escHtml(p.adresse) : '') + '</p>'
+      + '<p class="mini" style="margin:0">' + escHtml(p.tel || '') + (p.email ? ' · ' + escHtml(p.email) : '') + (p.piece ? ' · Pièce : ' + escHtml(p.piece) : '') + '</p>'
+      + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px">' + frame('avant', 'AVANT') + frame('apres', 'APRÈS') + '</div>'
+      + cmp + prods
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center"><label style="font-size:.85rem">Modèle : <select data-pj-modele="' + i + '">' + ['qwen','flux','qwen2511'].map(function(m){ return '<option value="' + m + '"' + (p.modele === m ? ' selected' : '') + '>' + ({qwen:'Qwen Image Edit', flux:'FLUX.1 Kontext', qwen2511:'Qwen 2511'})[m] + '</option>'; }).join('') + '</select></label>'
+      + '<button type="button" class="btn btn-neon" data-pj-gen="' + i + '"' + (p.avant ? '' : ' disabled') + '>✨ Générer l\u2019après</button>'
+      + '<button type="button" class="btn btn-ghost" data-pj-devis="' + i + '">🧮 Composer le devis</button></div></div>';
+  }).join('');
+  el.querySelectorAll('[data-pj-photo]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      lireFichier(inp).then(function(url){ var p = S.projets[+inp.getAttribute('data-i')]; p[inp.getAttribute('data-pj-photo')] = url; saveApp(); renderProjets(); }).catch(function(){});
+    });
+  });
+  el.querySelectorAll('[data-pj-modele]').forEach(function(sel){
+    sel.addEventListener('change', function(){ S.projets[+sel.getAttribute('data-pj-modele')].modele = sel.value; saveApp(); });
+  });
+  el.querySelectorAll('[data-pj-gen]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-pj-gen'), p = S.projets[i]; if(!p || !p.avant) return;
+      b.disabled = true; b.textContent = '⏳ Génération… (30 s à 3 min)';
+      genererApres(p.avant, p.modele || choixModele(), p.travaux).then(function(url){ p.apres = url; saveApp(); renderProjets(); })
+      .catch(function(e){ b.disabled = false; b.textContent = '✨ Générer l\u2019après'; $('projetMsg').textContent = '⚠️ ' + (e.message || 'La génération a échoué, réessayez.'); });
+    });
+  });
+  el.querySelectorAll('[data-pj-devis]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = S.projets[+b.getAttribute('data-pj-devis')]; if(!p) return;
+      fillProjetSelects(); $('qProjet').value = p.id; $('qNom').value = p.nom; $('qTel').value = p.tel || '';
+      if(p.piece) $('qPiece').value = p.piece;
+      goPage('devis');
+    });
+  });
+}
+
+/* ---------- Devis ---------- */
+var qLines = [];
+function qFillProduits(){
+  var groupes = {};
+  STICK.forEach(function(pr, i){ (groupes[pr.c] = groupes[pr.c] || []).push(i); });
+  $('qProduit').innerHTML = Object.keys(groupes).map(function(c){
+    return '<optgroup label="' + (CATS[c] || c) + '">' + groupes[c].map(function(i){ var pr = STICK[i]; return '<option value="' + i + '">' + escHtml(pr.n) + ' — ' + eur(pr.p) + (pr.v ? ' / ' + String(pr.v).replace('.', ',') + ' m²' : '') + '</option>'; }).join('') + '</optgroup>';
+  }).join('');
+}
+function qProd(){ return STICK[parseInt($('qProduit').value, 10) || 0]; }
+function qSurfaceVal(){ var L = parseFloat($('qLong').value) || 0, H = parseFloat($('qHaut').value) || 0; return L > 0 && H > 0 ? Math.round(L * H * 100) / 100 : 0; }
+function qSync(){
+  var s = qSurfaceVal(), pr = qProd();
+  $('qSurface').textContent = s > 0 ? ('Surface à couvrir : ' + String(s).replace('.', ',') + ' m²') : 'Surface à couvrir : — (renseignez longueur et hauteur)';
+  if(pr){
+    $('qProdInfo').textContent = pr.v ? ('Couverture réelle du lot : ' + String(pr.v).replace('.', ',') + ' m² — la quantité exacte se calcule toute seule.') : 'Produit sans couverture en m² : quantité libre.';
+    if(s > 0 && pr.v) $('qQte').value = Math.max(1, Math.ceil(s / pr.v));
+  }
+  renderQLines();
+}
+function qTotalClient(){
+  var t = qLines.reduce(function(a, l){ return a + l.prix * l.qte; }, 0) * MARGE;
+  var pose = parseFloat($('qPose').value) || 0;
+  return { produits: t, pose: pose * MARGE, total: t + pose * MARGE };
+}
+function renderQLines(){
+  var box = $('qLines');
+  box.innerHTML = qLines.length ? qLines.map(function(l, i){
+    return '<p class="mini" style="margin:4px 0">' + escHtml(l.qte + ' × ' + l.nom) + ' — ' + eur(l.prix * l.qte * MARGE) + ' <button type="button" class="mini-btn" data-qdel="' + i + '">Retirer</button></p>';
+  }).join('') : '<p class="mini">Aucun produit ajouté pour le moment.</p>';
+  box.querySelectorAll('[data-qdel]').forEach(function(b){ b.addEventListener('click', function(){ qLines.splice(+b.getAttribute('data-qdel'), 1); renderQLines(); }); });
+  var t = qTotalClient();
+  $('qTotal').textContent = 'Total client : ' + eur(t.total) + (t.pose ? ' (dont pose ' + eur(t.pose) + ')' : '');
+  var budget = parseFloat($('qBudget').value) || 0;
+  $('qBudgetEtat').textContent = budget > 0 ? (t.total <= budget ? '✓ Dans le budget du client (' + eur(budget) + ') — reste ' + eur(budget - t.total) + '.' : '⚠️ Dépasse le budget du client (' + eur(budget) + ') de ' + eur(t.total - budget) + '.') : '';
+}
+['qLong','qHaut','qProduit','qPose','qBudget'].forEach(function(id){ $(id).addEventListener('input', qSync); $(id).addEventListener('change', qSync); });
+$('qAdd').addEventListener('click', function(){
+  var pr = qProd(); if(!pr) return;
+  var qte = Math.max(1, parseInt($('qQte').value, 10) || 1);
+  qLines.push({ nom: pr.n, prix: pr.p, qte: qte, total: pr.p * qte * MARGE });
+  renderQLines();
+  $('qMsg').textContent = '✓ Produit ajouté au devis.';
+});
+$('qCreate').addEventListener('click', function(){
+  var nom = $('qNom').value.trim();
+  if(!nom){ $('qMsg').textContent = '⚠️ Renseignez le nom du client.'; return; }
+  if(!qLines.length && !(parseFloat($('qPose').value) > 0)){ $('qMsg').textContent = '⚠️ Ajoutez au moins un produit ou un montant de pose.'; return; }
+  var t = qTotalClient();
+  var proj = S.projets.find(function(p){ return p.id === $('qProjet').value; });
+  var lignesTxt = qLines.map(function(l){ return l.qte + ' × ' + l.nom + ' : ' + eur(l.prix * l.qte * MARGE); });
+  if(t.pose) lignesTxt.push('Pose : ' + eur(t.pose));
+  var d = { id: uid('d'), sbid: null, nom: nom, tel: $('qTel').value.trim(), travaux: proj ? proj.travaux : 'Devis', detail: ($('qPiece').value + ' — ' + lignesTxt.join(' ; ')), lignes: lignesTxt, montant: Math.round(t.total * 100) / 100, statut: 'En cours', facture: null, date: new Date().toLocaleDateString('fr-FR') };
+  S.devis.unshift(d); saveApp(); sbPushDoc(d);
+  if(proj){ proj.produits = (proj.produits || []).concat(qLines.map(function(l){ return { nom: l.nom, qte: l.qte, total: l.prix * l.qte * MARGE }; })); saveApp(); sbPushProjetPatch(proj); renderProjets(); }
+  qLines = []; $('qPose').value = ''; renderQLines(); renderDevis(); renderDash();
+  $('qMsg').textContent = '✓ Devis créé pour ' + nom + ' (' + eur(d.montant) + ') — il est dans le dashboard.';
+});
+function sbPushProjetPatch(p){ /* les produits rattachés restent locaux + re-post si nouveau */ if(!p.sbid) sbPushProjet(p); }
+function statutBtns(d, i){
+  if(d.statut === 'En cours') return '<button type="button" class="mini-btn" data-act="relance" data-i="' + i + '">À relancer</button> <button type="button" class="mini-btn" data-act="signe" data-i="' + i + '">Marquer signé</button>';
+  if(d.statut === 'À relancer') return '<button type="button" class="mini-btn" data-act="relance-ok" data-i="' + i + '">Relance envoyée</button> <button type="button" class="mini-btn" data-act="signe" data-i="' + i + '">Marquer signé</button>';
+  if(d.statut === 'Relance envoyée') return '<button type="button" class="mini-btn" data-act="signe" data-i="' + i + '">Marquer signé</button>';
+  if(d.statut === 'Signé') return '<button type="button" class="mini-btn" data-act="emit" data-i="' + i + '">Émettre la facture</button>';
+  if(d.statut === 'Facturé') return '<button type="button" class="mini-btn pay" data-act="pay" data-i="' + i + '">Marquer payée</button> <button type="button" class="mini-btn" data-act="dl" data-i="' + i + '">Télécharger</button>';
+  return '<button type="button" class="mini-btn" data-act="dl" data-i="' + i + '">Télécharger</button>';
+}
+function renderDevis(){
+  var el = $('devisList');
+  if(!S.devis.length){ el.innerHTML = '<p class="mini">Aucun devis pour le moment.</p>'; return; }
+  el.innerHTML = S.devis.map(function(d, i){
+    return '<div class="app-card" style="margin-bottom:12px"><p style="margin:0"><strong>' + escHtml(d.nom) + '</strong> — ' + eur(d.montant) + ' · <em>' + escHtml(d.statut) + '</em>' + (d.date ? ' · ' + escHtml(d.date) : '') + '</p>'
+      + '<p class="mini" style="margin:6px 0">' + escHtml(d.detail || '') + '</p>'
+      + (d.facture ? '<p class="mini" style="margin:6px 0">Facture ' + escHtml(d.facture.numero) + ' du ' + escHtml(d.facture.date) + '</p>' : '')
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' + statutBtns(d, i) + '</div></div>';
+  }).join('');
+}
+$('devisList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if(!b) return;
+  var d = S.devis[+b.getAttribute('data-i')]; if(!d) return;
+  var act = b.getAttribute('data-act');
+  if(act === 'relance'){ d.statut = 'À relancer'; sbPatchDoc(d, { statut: d.statut }); }
+  else if(act === 'relance-ok'){ d.statut = 'Relance envoyée'; sbPatchDoc(d, { statut: d.statut }); }
+  else if(act === 'signe'){ d.statut = 'Signé'; sbPatchDoc(d, { statut: d.statut }); }
+  else if(act === 'emit'){ d.facture = { numero: 'F' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*900) + 100), date: new Date().toLocaleDateString('fr-FR'), lignes: d.lignes || [d.detail], total: d.montant }; d.statut = 'Facturé'; sbPatchDoc(d, { statut: d.statut, facture: d.facture }); }
+  else if(act === 'pay'){ d.statut = 'Terminé'; sbPatchDoc(d, { statut: d.statut }); }
+  else if(act === 'dl'){ telechargerDoc(d); return; }
+  saveApp(); renderDevis(); renderDash();
+});
+function telechargerDoc(d){
+  var titre = d.facture ? ('Facture ' + d.facture.numero) : 'Devis Travauzia';
+  var lignes = (d.facture ? d.facture.lignes : (d.lignes || [d.detail])).map(function(l){ return '<tr><td style="padding:6px;border-bottom:1px solid #ddd">' + escHtml(l) + '</td></tr>'; }).join('');
+  var html = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>' + escHtml(titre) + '</title></head><body style="font-family:Arial,sans-serif;max-width:700px;margin:30px auto;color:#14161A">'
+    + '<h1 style="margin-bottom:2px">TRAVAUZIA</h1><p style="color:#666;margin-top:0">Nettoyage &amp; remise en état — Charleville-Mézières</p>'
+    + '<h2>' + escHtml(titre) + '</h2><p>Client : <strong>' + escHtml(d.nom) + '</strong>' + (d.tel ? ' · ' + escHtml(d.tel) : '') + '<br>Date : ' + escHtml(d.facture ? d.facture.date : (d.date || '')) + '</p>'
+    + '<table style="width:100%;border-collapse:collapse">' + lignes + '</table>'
+    + '<p style="font-size:1.2rem"><strong>Total : ' + eur(d.montant) + '</strong></p>'
+    + '<p style="color:#666;font-size:.85rem">Entreprise individuelle Faysal AOULMI (TRAVAUZIA) — 3 place de Mohon, 08000 Charleville-Mézières · SIREN 134 250 364 · SIRET du siège : 134 250 364 00012</p></body></html>';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = titre.replace(/\s+/g, '-').toLowerCase() + '.html';
+  a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+
+/* ---------- Achats ---------- */
+var MAT_STORES = ['Leroy Merlin','Brico Dépôt','Point.P','ManoMano','Gedimat','Castorama','Bricoman'];
+$('magasinsListe').innerHTML = MAT_STORES.map(function(m){ return '<option value="' + m + '">'; }).join('');
+$('achatForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var qte = Math.max(1, parseInt($('acQte').value, 10) || 1), prix = parseFloat($('acPrix').value) || 0;
+  var a = { id: uid('a'), sbid: null, article: $('acArticle').value.trim(), magasin: $('acMagasin').value.trim(), qte: qte, prix: prix, par: $('acPar').value.trim(), total: Math.round(qte * prix * 100) / 100 };
+  S.achats.unshift(a); saveApp(); sbPushAchat(a); renderAchats(); renderDash();
+  e.target.reset(); $('acQte').value = 1;
+  $('achatMsg').textContent = '✓ Achat ajouté (' + eur(a.total) + ').';
+});
+function renderAchats(){
+  var el = $('achatsList');
+  if(!S.achats.length){ el.innerHTML = '<p class="mini">Aucun achat enregistré.</p>'; return; }
+  var total = S.achats.reduce(function(t, a){ return t + (+a.total || 0); }, 0);
+  el.innerHTML = S.achats.map(function(a){
+    return '<div class="app-card" style="margin-bottom:10px"><p style="margin:0"><strong>' + escHtml(a.article) + '</strong> — ' + eur(a.total) + '</p><p class="mini" style="margin:4px 0 0">' + escHtml(a.qte + ' × ' + eur(a.prix)) + (a.par ? ' / ' + escHtml(a.par) : '') + (a.magasin ? ' · ' + escHtml(a.magasin) : '') + '</p></div>';
+  }).join('') + '<p style="font-weight:700">Total des achats : ' + eur(total) + '</p>';
+}
+
+/* ---------- Dashboard ---------- */
+function majZone(){ var z = $('dashZone'); if(z && !z.value && S.projets.length && S.projets[0].adresse) z.value = S.projets[0].adresse; }
+function renderDash(){
+  var ca = S.devis.filter(function(d){ return d.statut === 'Terminé'; }).reduce(function(t, d){ return t + (+d.montant || 0); }, 0);
+  var encours = S.devis.filter(function(d){ return ['En cours','À relancer','Relance envoyée','Signé','Facturé'].indexOf(d.statut) >= 0; }).length;
+  var achats = S.achats.reduce(function(t, a){ return t + (+a.total || 0); }, 0);
+  $('dashCards').innerHTML = [
+    ['💶 Chiffre d\u2019affaires (payé)', eur(ca)],
+    ['🧮 Devis en cours', String(encours)],
+    ['📁 Projets', String(S.projets.length)],
+    ['🧾 Achats matériaux', eur(achats)]
+  ].map(function(c){ return '<div class="app-card" style="text-align:center"><p class="mini" style="margin:0">' + c[0] + '</p><p style="font-size:1.5rem;font-weight:800;margin:6px 0 0">' + c[1] + '</p></div>'; }).join('');
+  var rel = S.devis.filter(function(d){ return d.statut === 'À relancer'; });
+  $('dashRelances').innerHTML = rel.length ? rel.map(function(d){ return '<p class="mini" style="margin:4px 0">• <strong>' + escHtml(d.nom) + '</strong> — ' + eur(d.montant) + (d.tel ? ' · ' + escHtml(d.tel) : '') + '</p>'; }).join('') : '<p class="mini">Aucun devis à relancer.</p>';
+  $('dashMagasins').innerHTML = MAGASINS.map(function(m){
+    return '<p class="mini" style="margin:6px 0">• <strong>' + escHtml(m.nom) + '</strong> — ' + escHtml(m.ville) + ' (' + escHtml(m.cp) + ') · ' + escHtml(m.dist) + '<br>' + escHtml(m.fort) + '</p>';
+  }).join('');
+  majZone();
+}
+$('dashZone').addEventListener('input', renderDash);
+
+/* ---------- Choix du modèle (présentation au premier lancement) ---------- */
+function choixModele(){ return localStorage.getItem('travauzia_modele') || 'qwen'; }
+function ouvrirChoixModele(){ $('welcomeModel').style.display = 'flex'; }
+function fermerChoixModele(){ $('welcomeModel').style.display = 'none'; }
+document.querySelectorAll('[data-choix-modele]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var m = b.getAttribute('data-choix-modele');
+    localStorage.setItem('travauzia_modele', m);
+    var g = $('gModele'); if(g) g.value = m;
+    fermerChoixModele();
+  });
+});
+$('navModele').addEventListener('click', ouvrirChoixModele);
+if(!localStorage.getItem('travauzia_modele')) ouvrirChoixModele();
+
+/* ---------- Démarrage ---------- */
+loadApp();
+qFillProduits();
+qSync();
+renderProjets();
+fillProjetSelects();
+renderDevis();
+renderAchats();
+renderDash();
+sbLoad();
+var gm = $('gModele'); if(gm) gm.value = choixModele();
+var depart = (location.hash || '#projets').slice(1);
+goPage(['projets','generer','devis','achats','dashboard'].indexOf(depart) >= 0 ? depart : 'projets');
+</script>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+</body>
+</html>

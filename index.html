@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Travauzia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="asset-02.png">
+<link rel="icon" href="asset-03.jpg">
+<title>Travauzia — Nettoyage & remise en état à Charleville-Mézières : devis gratuit, avant / après</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Travauzia — design system ===== */
+:root{
+  --anthra:#14161A;
+  --bg:#0B0C0F;
+  --bg2:#101216;
+  --panel:#17191F;
+  --panel2:#1E2027;
+  --silver:#C9CCD1;
+  --silver-dim:#9BA0A8;
+  --gold:#C9A96A;
+  --gold-2:#E7CE9A;
+  --neon:#FF6B00;
+  --neon-2:#FF8A3D;
+  --ink:#F2F3F5;
+  --muted:#A7ABB5;
+  --line:#26282F;
+  --metal:linear-gradient(180deg,#FAFBFC 0%,#E4E6EA 30%,#C9CCD1 48%,#83878F 56%,#E9EBEF 76%,#B7BBC4 100%);
+  --metal-gold:linear-gradient(180deg,#F6E7C3 0%,#E7CE9A 35%,#C9A96A 55%,#9A7F45 72%,#E7CE9A 100%);
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.45);
+  --shadow-soft:0 14px 38px rgba(0,0,0,.5);
+  --glow:0 14px 42px rgba(255,107,0,.32),0 4px 14px rgba(255,107,0,.22);
+  --hairline:linear-gradient(90deg,transparent,var(--silver) 18%,var(--gold) 52%,var(--neon) 88%,transparent);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* Fond anthracite à trame géométrique, comme la planche */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(115deg,rgba(201,204,209,.045) 0 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(245deg,rgba(201,169,106,.05) 0 1px,transparent 1px) 0 0/170px 170px,
+  radial-gradient(1100px 520px at 85% -80px,rgba(255,107,0,.07),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(201,169,106,.05),transparent 60%),
+  var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,[role="button"],select,summary,input,textarea{min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.metal-text{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75)) drop-shadow(0 10px 22px rgba(255,107,0,.20))}
+.gold-text{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.7))}
+
+/* ---------- Nav ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(16,18,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hairline);opacity:.8}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+.logo-link{display:inline-flex;line-height:0}
+.logo-img{height:56px;width:auto;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 1px rgba(201,204,209,.18),0 6px 22px rgba(255,107,0,.18)}
+.nav nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted)}
+.nav nav a:hover{color:#fff;background:rgba(255,107,0,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;font-size:.98rem;min-height:44px;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.btn-neon{background:linear-gradient(135deg,var(--neon-2),var(--neon) 55%,#E85D00);color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(255,107,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid #34363f}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.mini-btn{display:inline-flex;align-items:center;border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px;margin:2px 4px 2px 0}
+.mini-btn:hover{border-color:var(--neon);color:var(--neon-2)}
+.mini-btn.pay{border-color:rgba(46,190,105,.5);color:#4ADE80}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--anthra);color:#f4f4f7;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.9) 0%,rgba(10,11,14,.62) 48%,rgba(10,11,14,.12) 100%),linear-gradient(0deg,rgba(10,11,14,.72),transparent 45%)}
+.hero .inner{position:relative;padding:64px 0 84px;max-width:660px}
+.hero .logo-hero{width:min(520px,100%);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(201,204,209,.22),0 18px 50px rgba(255,107,0,.28);margin-bottom:34px}
+.hero .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FFB37A;border:1px solid rgba(255,138,61,.55);padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:20px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero p{font-size:1.13rem;color:#D8DAE1;max-width:34rem}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.hero .stats b{display:block;font-size:1.55rem;font-weight:800}
+.hero .stats span{font-size:.85rem;color:#B9BBC7;letter-spacing:.04em}
+
+/* ---------- Sections ---------- */
+section{padding:72px 0}
+section.alt{background:linear-gradient(180deg,var(--bg2),rgba(16,18,22,.4));border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 12px;font-weight:800}
+h2 .n{color:var(--neon);text-shadow:0 0 22px rgba(255,107,0,.45)}
+.lede{color:var(--muted);max-width:44rem;font-size:1.05rem;margin:0 0 34px}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:0 0 12px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker::after{content:"";display:block;width:52px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--neon),transparent);box-shadow:0 0 12px rgba(255,107,0,.7)}
+.board-img{border-radius:20px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14);width:100%}
+.swatches{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.swatch{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-soft)}
+.swatch i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 5px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.5)}
+.swatch code{color:var(--muted);font-weight:500}
+
+/* ---------- Avant / Après slider ---------- */
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14),0 18px 54px rgba(255,107,0,.14);aspect-ratio:16/8.2;background:#000;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--neon);transform:translateX(-50%);box-shadow:0 0 22px rgba(255,107,0,.95),0 0 6px rgba(255,107,0,.9);pointer-events:none}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-size:.8rem;font-weight:800;padding:10px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--glow)}
+.ba .lbl{position:absolute;top:14px;font-size:.75rem;font-weight:800;letter-spacing:.16em;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;pointer-events:none;border:1px solid rgba(255,255,255,.16)}
+.ba .lbl.l{left:14px}.ba .lbl.r{right:14px;color:#FFB37A;border-color:rgba(255,138,61,.5)}
+.ba-range{width:100%;height:44px;accent-color:var(--neon);cursor:ew-resize;margin-top:6px}
+.ba-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
+
+/* ---------- Cartes génériques ---------- */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);position:relative}
+.card::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.75}
+
+/* ---------- Rooms ---------- */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.room{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.room .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.room .ph img{width:100%;height:100%;object-fit:cover}
+.room .ph .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.68);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.room .ph .tag.ap{color:#FFB37A;border-color:rgba(255,138,61,.55);box-shadow:0 0 16px rgba(255,107,0,.35)}
+.room .body{padding:20px 22px 24px}
+.room h3{margin:0 0 6px;font-size:1.25rem;font-weight:800}
+.room p{color:var(--muted);margin:0 0 12px;font-size:.96rem}
+.room ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.94rem}
+.room .mat{border-top:1px dashed #33353F;padding-top:12px;font-size:.92rem}
+.room .mat b{color:var(--gold)}
+.toggle{display:inline-flex;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.toggle button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+
+/* ---------- Revêtements ---------- */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.mat-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.mat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon));box-shadow:0 2px 12px rgba(255,107,0,.35)}
+.mat-card h3{margin:0 0 6px;font-size:1.05rem;font-weight:700}
+.mat-card p{margin:0;color:var(--muted);font-size:.93rem}
+.mat-card .where{margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--neon-2);text-transform:uppercase}
+
+/* ---------- Vidéos de pose ---------- */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.vid{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit;width:100%;transition:transform .2s ease,box-shadow .2s ease}
+.vid:hover{transform:translateY(-4px);box-shadow:var(--shadow),var(--glow)}
+.vid .ph{position:relative;aspect-ratio:16/10;overflow:hidden;display:block}
+.vid .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover .ph img{transform:scale(1.05)}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play i{font-style:normal;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 8px rgba(255,107,0,.22),var(--glow)}
+.vid .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:8px}
+.vid .body{padding:18px 20px 20px;display:block}
+.vid h3{margin:0 0 4px;font-size:1.08rem}
+.vid p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---------- Métiers / process ---------- */
+.trades{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.trade{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.trade::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.6}
+.trade .ic{font-size:1.55rem;margin-bottom:12px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#101216;border:1px solid #2E3038;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.45)}
+.trade h3{margin:0 0 6px;font-size:1.08rem;font-weight:700}
+.trade p{margin:0;color:var(--muted);font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{padding:24px;border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.step b.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--neon);color:var(--neon-2);font-size:1.05rem;margin-bottom:12px;box-shadow:0 0 18px rgba(255,107,0,.35),inset 0 0 12px rgba(255,107,0,.15)}
+.step h3{margin:0 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- Devis ---------- */
+.devis{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);color:#F2F2F5;border-radius:26px;padding:40px;box-shadow:var(--shadow),0 0 0 1px rgba(201,169,106,.28),0 22px 60px rgba(255,107,0,.13)}
+.devis h2{color:#fff}
+.devis .lede{color:#C6C7D2}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.grid .full{grid-column:1/-1}
+label{font-size:.88rem;font-weight:700;display:block;margin-bottom:6px;color:#E8E8EE}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,107,0,.65);outline-offset:1px;border-color:var(--neon)}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical}
+.recap{display:none;margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,170,90,.5);border-radius:14px;padding:20px;white-space:pre-wrap;font-size:.95rem}
+.recap.show{display:block}
+
+/* ---------- Application + Dashboard ---------- */
+.app-grid{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+.phone{background:linear-gradient(180deg,#15161C,#0C0D11);border:1px solid #2C2E39;border-radius:34px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.08),0 22px 60px rgba(255,107,0,.12);color:#EEEFF4;max-width:420px}
+.phone-head{padding:16px 20px 14px;border-bottom:1px solid #26282F;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phone-head img{height:38px;width:auto;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.phone-head span{font-size:.76rem;color:#9A9DAB;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.phone-body{padding:18px 20px 22px}
+.phone-body h3{font-size:1rem;margin:18px 0 10px;font-weight:800}
+.phone-body h3:first-child{margin-top:0}
+.phone-body label{display:block;font-size:.84rem;color:#C9CAD6;margin-bottom:10px;font-weight:600}
+.phone-body input,.phone-body select{margin-top:5px;background:rgba(255,255,255,.06)}
+.shoot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-box{position:relative;display:grid;place-items:center;text-align:center;min-height:96px;border:1.5px dashed rgba(255,150,70,.6);border-radius:14px;color:#FFB37A;font-size:.8rem;font-weight:700;padding:8px;background-size:cover;background-position:center;cursor:pointer;margin-top:5px;overflow:hidden}
+.shot-box.filled{border-style:solid;border-color:rgba(255,138,61,.8);color:#fff}
+.shot-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot-box .cap{position:relative;z-index:1;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;font-size:.7rem;letter-spacing:.08em}
+.cam{margin-top:14px;background:rgba(255,255,255,.03);border:1px solid #2A2C36;border-radius:16px;padding:14px}
+.cam video.view{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:none;margin-bottom:10px}
+.cam video.view.live{display:block}
+.cam .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cam .row-btns .btn{padding:9px 14px;font-size:.85rem;min-height:40px;flex:1 1 auto}
+.cam .row-btns .btn-ghost{flex:1 1 auto}
+.rec-dot{display:none;width:10px;height:10px;border-radius:50%;background:#FF3B30;box-shadow:0 0 12px #FF3B30}
+.rec-dot.on{display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mini{font-size:.82rem;color:var(--muted)}
+.phone .mini{color:#9A9DAB}
+.app-points{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.login-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.kpi span{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi b{font-size:1.55rem;font-weight:800;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.dash-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.dash-card h3{margin:0 0 14px;font-size:1.05rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.tbl-wrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:800;background:rgba(255,107,0,.15);color:var(--neon-2)}
+.pill.ok{background:rgba(30,160,80,.16);color:#4ADE80}
+.pill.gold{background:rgba(201,169,106,.16);color:var(--gold-2)}
+@media (max-width:900px){.app-grid{grid-template-columns:1fr}.phone{margin:0 auto}.dash-grid{grid-template-columns:1fr}.app-points{grid-template-columns:1fr}}
+/* ---------- Pages PWA V1 (une page par bouton) ---------- */
+.page-off{display:none!important}
+.nav nav button.navlink{background:none;border:0;cursor:pointer;font:inherit;text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted);min-height:40px}
+.nav nav button.navlink:hover{color:#fff;background:rgba(255,107,0,.14)}
+.nav nav button.navlink.on{color:#fff;background:linear-gradient(135deg,var(--neon-2),var(--neon));box-shadow:0 6px 18px rgba(255,107,0,.35)}
+.page-head{padding:54px 0 0}
+/* Barre d'application mobile (PWA) */
+.appbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(13,14,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.appbar button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;cursor:pointer;min-height:52px}
+.appbar button span{font-size:1.25rem;line-height:1}
+.appbar button.on{color:#fff;background:rgba(255,107,0,.18)}
+@media (max-width:900px){.appbar{display:flex}body{padding-bottom:86px}}
+/* Raccourcis accueil */
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.shortcut{text-align:left;cursor:pointer;font:inherit;color:inherit;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.shortcut::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.shortcut .ic{font-size:1.6rem;margin-bottom:10px}
+.shortcut h3{margin:0 0 5px;font-size:1.05rem}
+.shortcut p{margin:0;color:var(--muted);font-size:.92rem}
+.shortcut b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:10px}
+button.trade.svc{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+button.trade.svc:hover{border-color:var(--gold)}
+/* ---------- Studio Caméra (grand format, avant les vidéos de pose) ---------- */
+.camstudio{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.camstudio{grid-template-columns:1fr}}
+.cam-live{background:#000;border:1px solid #2C2E39;border-radius:22px;overflow:hidden;box-shadow:var(--shadow),0 18px 54px rgba(255,107,0,.15)}
+.cam-live video.view{width:100%;aspect-ratio:16/10;object-fit:cover;display:none;background:#000}
+.cam-live video.view.live{display:block}
+.cam-live .placeholder{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:#9A9DAB;padding:30px;font-size:.98rem;background:radial-gradient(600px 300px at 50% 0%,rgba(255,107,0,.12),transparent 65%),#0C0D11}
+.cam-live .placeholder.hide{display:none}
+.cam-live .placeholder .big{font-size:3rem;display:block;margin-bottom:10px}
+.cam-controls{display:flex;flex-wrap:wrap;gap:10px;padding:16px;background:var(--panel)}
+.cam-controls .btn{flex:1 1 160px}
+.shot-box.big{min-height:210px;font-size:.92rem;border-width:2px}
+.perso-ba{margin-top:22px}
+.dossiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.dossier{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-soft)}
+.dossier h4{margin:0 0 6px;font-size:1rem}
+.dossier p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.dossier .thumbs{display:flex;gap:8px;margin-top:10px}
+.dossier .thumbs img{width:50%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+/* ---------- Mascotte artisan ---------- */
+.mascot-band{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}
+.mascot-band img{width:100%;height:480px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.16)}
+.mascot-band ul{margin:0 0 20px;padding-left:20px;color:var(--muted)}
+.mascot-band li{margin-bottom:6px}
+@media (max-width:800px){.mascot-band{grid-template-columns:1fr}.mascot-band img{height:420px;max-width:340px;margin:0 auto}}
+/* ---------- FCLM ---------- */
+.fclm-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.fclm-box textarea{min-height:120px;background:rgba(255,255,255,.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--neon);color:var(--neon-2)}
+.fclm-out{margin-top:18px;background:rgba(255,107,0,.06);border:1px solid rgba(255,138,61,.4);border-radius:14px;padding:20px;display:none}
+.fclm-out.show{display:block}
+.fclm-out h4{margin:14px 0 6px;color:var(--gold-2)}
+.fclm-out h4:first-child{margin-top:0}
+.fclm-out ul{margin:0;padding-left:18px;color:#D8DAE1}
+.fclm-out p{margin:0 0 8px;color:#D8DAE1}
+.fclm-price{font-size:1.3rem;font-weight:800}
+/* ---------- Installation PWA ---------- */
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.install-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-soft)}
+.install-card h3{margin:0 0 8px}
+.install-card ol{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.install-card p{color:var(--muted);font-size:.94rem}
+footer{padding:38px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:var(--bg2)}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .logo-img{height:44px}
+
+/* ---------- Architecture 3 outils ---------- */
+.archi{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.archi-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.archi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.archi-card .ic{font-size:2rem;margin-bottom:10px}
+.archi-card h3{margin:0 0 6px;font-size:1.12rem}
+.archi-card p{margin:0;color:var(--muted);font-size:.93rem}
+.archi-card b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:12px}
+.archi-arrow{display:grid;place-items:center;font-size:1.6rem;color:var(--neon);font-weight:900}
+@media (max-width:900px){.archi{grid-template-columns:1fr}.archi-arrow{transform:rotate(90deg);padding:2px 0}}
+/* ---------- Suivi de chantier A → Z ---------- */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.pipe-step{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:var(--panel);font-size:.8rem;font-weight:700;color:var(--muted)}
+.pipe-step .n{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;border:2px solid #3A3C46;font-size:.95rem}
+.pipe-step.done{color:#4ADE80;border-color:rgba(46,190,105,.45)}
+.pipe-step.done .n{border-color:#2EBE69;color:#4ADE80}
+.pipe-step.now{color:#fff;border-color:var(--neon);box-shadow:0 0 18px rgba(255,107,0,.3)}
+.pipe-step.now .n{border-color:var(--neon);color:var(--neon-2)}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.checklist li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:.92rem;color:#D8DAE1}
+.checklist li::before{content:"✓ ";color:#4ADE80;font-weight:900}
+.checklist li.todo::before{content:"○ ";color:var(--muted)}
+@media (max-width:700px){.checklist{grid-template-columns:1fr}}
+.marge-hero{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);border:1px solid rgba(201,169,106,.35);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.marge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:16px}
+.marge-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.marge-cell span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#B9BBC7;font-weight:700}
+.marge-cell b{font-size:1.4rem;font-weight:800}
+.marge-cell.big b{font-size:2rem;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marge-cell.neg b{color:#FF7A6B}.marge-cell.pos b{color:#4ADE80}
+.store-best{outline:2px solid #2EBE69;background:rgba(30,160,80,.08)}
+.badge-best{display:inline-block;background:rgba(30,160,80,.2);color:#4ADE80;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:6px}
+.form-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.form-inline label{font-size:.84rem;font-weight:700;display:block;margin-bottom:4px;color:#E8E8EE}
+.total-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px dashed rgba(255,170,90,.5);border-radius:12px;background:rgba(255,107,0,.05)}
+.total-line b{font-size:1.25rem}
+
+/* ---------- Modal vidéo ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,9,.9);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;overflow:hidden;box-shadow:var(--shadow)}
+.modal .stage{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.modal .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal .stage img.top{opacity:0}
+.modal.playing .stage img.top{animation:reveal 9s linear forwards}
+@keyframes reveal{0%{opacity:0}25%{opacity:0}70%{opacity:1}100%{opacity:1}}
+.modal .bar{height:6px;background:var(--panel2)}
+.modal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--neon));box-shadow:0 0 12px rgba(255,107,0,.6)}
+.modal.playing .bar i{animation:prog 9s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+.modal .mbody{padding:20px 24px 24px}
+.modal .mbody h3{margin:0 0 6px}
+.modal .mbody p{margin:0;color:var(--muted);font-size:.95rem}
+.modal .steps-line{margin-top:12px;font-weight:700;color:var(--neon-2);font-size:.92rem;min-height:1.4em}
+.modal .close{margin-top:16px}
+@media (prefers-reduced-motion: reduce){
+  .modal.playing .stage img.top,.modal.playing .bar i{animation-duration:.1s}
+  .rec-dot.on{animation:none}
+  html{scroll-behavior:auto}
+}
+/* ---------- Accueil Travauzia ---------- */
+.phone-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.95rem;color:var(--ink);padding:10px 6px;white-space:nowrap}
+.phone-link:hover{color:var(--neon-2)}
+.hero2{position:relative;background:var(--anthra);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero2 .inner{position:relative;padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero2 h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.03;margin:18px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero2 h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero2 p.sub{font-size:1.13rem;color:#D8DAE1;max-width:32rem;margin:0}
+.hero2 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero2 .mascot img{width:100%;height:540px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.18)}
+.neon-frame{position:relative;border-radius:22px;padding:3px;background:linear-gradient(120deg,#22D3EE,#67E8F9 30%,#C9A96A 55%,#FF6B00 85%);box-shadow:0 0 34px rgba(34,211,238,.35),0 0 44px rgba(255,107,0,.35),var(--shadow);margin:6px 0 64px}
+.neon-frame img{border-radius:19px;width:100%;height:clamp(280px,52vw,520px);object-fit:cover}
+.rating-badge{position:absolute;left:18px;bottom:18px;background:rgba(8,9,12,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rating-badge .stars{color:#FFB020;letter-spacing:.12em;margin-right:8px}
+.rating-badge small{display:block;font-weight:600;color:#C9CAD6;font-size:.74rem;letter-spacing:.04em}
+@media (max-width:900px){.hero2 .inner{grid-template-columns:1fr}.hero2 .mascot img{height:440px;max-width:360px;margin:0 auto}}
+.trade-strip{background:#0D0E12;border-bottom:1px solid var(--line);padding:16px 0}
+.trade-strip .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;font-weight:800;font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;color:#D8DAE1}
+.trade-strip i{font-style:normal;color:var(--neon);text-shadow:0 0 10px rgba(255,107,0,.8)}
+.medallions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.medallion{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center;box-shadow:var(--shadow-soft);cursor:pointer;font:inherit;color:inherit;width:100%}
+.medallion:hover{border-color:var(--gold)}
+.medallion .med{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--neon-2);background:radial-gradient(circle at 32% 28%,#2A2C36,#101216 70%);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(201,169,106,.55),0 0 22px rgba(255,107,0,.25),inset 0 2px 6px rgba(255,255,255,.12)}
+.medallion .med svg{width:36px;height:36px}
+.medallion h3{margin:0 0 6px;font-size:1.05rem}
+.medallion p{margin:0;color:var(--muted);font-size:.9rem}
+footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* ---------- Accueil fidèle à la maquette ---------- */
+.nav{gap:12px}
+.nav nav{gap:0;flex-wrap:nowrap}
+.nav nav button.navlink{text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;padding:10px 8px;white-space:nowrap}
+.btn-outline{background:rgba(255,107,0,.07);color:#FFB37A;border:1px solid rgba(255,138,61,.65);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.btn-outline:hover{border-color:var(--neon);color:#fff}
+.phone-block{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.phone-block .ic{width:42px;height:42px;flex:none;border:1px solid rgba(255,138,61,.6);border-radius:50%;display:grid;place-items:center;color:var(--neon-2);font-size:1.02rem}
+.phone-block b{display:block;font-size:.96rem;line-height:1.15}
+.phone-block small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+.hero2{background:radial-gradient(900px 480px at 80% -40px,rgba(34,211,238,.09),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(255,107,0,.06),transparent 60%),linear-gradient(180deg,#07090F,#0A0C12)}
+.hero2 .inner{grid-template-columns:1.04fr .96fr;padding:46px 0 42px;gap:30px}
+.hero-kicker{color:var(--gold-2);letter-spacing:.28em;font-weight:800;font-size:.8rem;text-transform:uppercase}
+.hero2 h1{font-size:clamp(2.6rem,5.4vw,4.3rem)}
+.gold-metal{background:linear-gradient(180deg,#FFFFFF 5%,#F3E2B8 42%,#C9A96A 72%,#93743E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75))}
+.swoosh{display:block;margin:2px 0 4px}
+.play-ic{width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:.58rem;flex:none}
+.hero-badges{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+.hbadge{display:flex;gap:10px;align-items:center;padding:4px 16px;border-left:1px solid rgba(255,255,255,.12);font-size:.79rem;font-weight:700;line-height:1.3}
+.hbadge:first-child{border-left:0;padding-left:0}
+.hbadge svg{width:30px;height:30px;color:var(--gold);flex:none}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center;border-radius:8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);mask-composite:intersect}
+@media (max-width:900px){.hero-visual img{min-height:0}.hero2 .inner{grid-template-columns:1fr}}
+@media (max-width:640px){.phone-block small{display:none}.phone-block b{font-size:.84rem}.phone-block .ic{width:36px;height:36px}.btn-outline{padding:10px 13px;font-size:.84rem}.nav{gap:8px}}
+.center-head{text-align:center}
+.center-head .kicker::after{margin-left:auto;margin-right:auto}
+.center-head .lede{margin-left:auto;margin-right:auto}
+.medallions{grid-template-columns:repeat(5,1fr);gap:28px 14px}
+.medallion{background:none;border:0;box-shadow:none;padding:6px 4px;border-radius:0}
+.medallion .med{width:118px;height:118px;border:2px solid rgba(201,169,106,.65);background:radial-gradient(circle at 50% 38%,#1C2B3D,#0B0E14 74%);box-shadow:0 0 0 5px rgba(34,211,238,.08),0 0 26px rgba(255,107,0,.26),inset 0 0 24px rgba(34,211,238,.12)}
+.medallion .med svg{width:54px;height:54px}
+.medallion h3{text-transform:uppercase;letter-spacing:.05em;font-size:.95rem}
+.medallion p{display:none}
+@media (max-width:900px){.medallions{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.medallions{grid-template-columns:repeat(2,1fr)}.medallion .med{width:104px;height:104px}}
+.real-grid{display:grid;grid-template-columns:.82fr 1.45fr 1.3fr;gap:28px;align-items:start}
+.room-tabs{display:inline-flex;flex-wrap:wrap;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:4px 0 22px}
+.room-tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.room-tabs button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+.real-stats{display:flex}
+.real-stats div{padding:2px 18px;border-left:1px solid var(--line)}
+.real-stats div:first-child{padding-left:0;border-left:0}
+.real-stats b{display:block;font-size:1.5rem;color:var(--gold-2);font-weight:900}
+.real-stats span{font-size:.78rem;color:var(--muted)}
+.real-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.real-cards figure{margin:0}
+.real-cards img{width:100%;aspect-ratio:3/4.1;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-soft);border:1px solid var(--line)}
+.real-cards figcaption{text-align:center;margin-top:10px;font-weight:800;letter-spacing:.14em;font-size:.82rem}
+.real-link{display:inline-flex;margin-top:14px;background:none;border:0;color:var(--gold-2);font:inherit;font-weight:800;letter-spacing:.07em;cursor:pointer;padding:8px 0;text-transform:uppercase;font-size:.86rem}
+@media (max-width:1000px){.real-grid{grid-template-columns:1fr}.real-cards{max-width:660px}}
+.methode-grid{display:grid;grid-template-columns:.85fr 2.15fr;gap:30px;align-items:start}
+.methode-head{text-align:center;margin-bottom:20px}
+.methode-head .kicker::after{margin-left:auto;margin-right:auto}
+.methode-vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.methode-vids .vid .num{position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-weight:900;font-size:.8rem;padding:5px 10px;border-radius:8px;box-shadow:var(--glow)}
+.methode-vids .vid h3{text-transform:uppercase;letter-spacing:.05em;font-size:.98rem}
+@media (max-width:1000px){.methode-grid{grid-template-columns:1fr}.methode-vids{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.methode-vids{grid-template-columns:1fr}}
+.devis-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:38px;align-items:center}
+.devis-check{list-style:none;margin:22px 0 0;padding:0}
+.devis-check li{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:600}
+.devis-check li i{font-style:normal;width:26px;height:26px;flex:none;border:1.5px solid var(--neon);color:var(--neon-2);border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.devis-panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(201,169,106,.35);border-radius:20px;padding:28px;box-shadow:var(--shadow),0 18px 50px rgba(255,107,0,.15)}
+.devis-panel h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:.05em}
+.devis-panel .sub2{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.fineprint{font-size:.75rem;color:var(--muted);text-align:center;margin:12px 0 0}
+@media (max-width:900px){.devis-grid{grid-template-columns:1fr}}
+.foot-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
+.foot-trades{margin-top:8px;font-size:.8rem;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center}
+.foot-right{text-align:right}
+.foot-right a{color:var(--ink);text-decoration:none;font-weight:700}
+.soc{width:36px;height:36px;border:1px solid #3A3C46;border-radius:50%;display:inline-grid;place-items:center;color:var(--gold-2);text-decoration:none;font-weight:900;font-size:.85rem;margin-left:6px}
+.soc svg{width:17px;height:17px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}.foot-right{text-align:left}.foot-trades{justify-content:flex-start}}
+@media (max-width:640px){
+  .hero .inner{padding:48px 0 56px}
+  section{padding:52px 0}
+  form.grid{grid-template-columns:1fr}
+  .devis{padding:28px 22px}
+  .ba{aspect-ratio:4/3.4}
+  .nav nav{display:none}
+  .logo-img{height:46px}
+  .tbl-wrap{overflow-x:visible}
+  .tbl thead{display:none}
+  .tbl td{display:block;border-bottom:0;padding:4px 10px}
+  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo-link" href="#accueil" data-go="accueil" aria-label="Travauzia — Tous métiers, retour à l'accueil"><img class="logo-img" src="asset-03.jpg" alt="Logo Travauzia — Tous métiers"></a>
+    <nav>
+      <button class="navlink on" type="button" data-go="accueil">Accueil</button>
+      <button class="navlink" type="button" data-go="accueil" data-scroll="expertises">Nos services</button>
+      <button class="navlink" type="button" data-go="accueil" data-scroll="realisations-home">Nos réalisations</button>
+      <button class="navlink" type="button" data-go="accueil" data-scroll="realisations-home">Avant / Après</button>
+      <button class="navlink" type="button" data-go="accueil" data-scroll="methode">Notre méthode</button>
+      <button class="navlink" type="button" data-go="devis">Contact</button>
+    </nav>
+    <button class="btn btn-outline" type="button" data-go="devis" style="margin-left:auto">DEVIS GRATUIT <span aria-hidden="true">→</span></button>
+    <span class="phone-block"><span class="ic" aria-hidden="true">📍</span><span><b>Charleville-Mézières</b><small>3 place de Mohon, 08000</small></span></span>
+  </div>
+</header>
+
+<div class="hero2" id="top" data-page="accueil">
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <span class="hero-kicker">— Nettoyage & remise en état —</span>
+        <h1>ON NETTOIE,<br><span class="gold-metal">VOUS RESPIREZ.</span></h1>
+        <svg class="swoosh" width="250" height="14" viewBox="0 0 250 14" aria-hidden="true"><path d="M4 10 C 70 2, 180 2, 246 8" fill="none" stroke="#FF6B00" stroke-width="4" stroke-linecap="round"/></svg>
+        <p class="sub">Votre entreprise de nettoyage à Charleville-Mézières.<br>Nettoyage courant des bâtiments, bureaux et commerces, remise en état après travaux, copropriétés, vitres et sols.</p>
+        <div class="cta">
+          <button class="btn btn-neon" type="button" data-go="accueil" data-scroll="creer-devis">🧮 CRÉER MON DEVIS <span aria-hidden="true">→</span></button> <button class="btn btn-ghost" type="button" data-go="devis" style="color:#fff;border-color:rgba(255,255,255,.4)">DEMANDER UN DEVIS GRATUIT</button>
+          <button class="btn btn-ghost" type="button" data-go="accueil" data-scroll="realisations-home" style="color:#fff;border-color:rgba(255,255,255,.4)"><span class="play-ic" aria-hidden="true">▶</span> VOIR NOS RÉALISATIONS</button>
+        </div>
+        <div class="hero-badges">
+          <div class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg><span>Artisan de confiance</span></div>
+          <div class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg><span>Intervention soignée</span></div>
+          <div class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Devis gratuit sous 48h</span></div>
+          <div class="hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9.5 13.5-1.5 7 4-2.4 4 2.4-1.5-7"/><path d="m10.2 9 1.3 1.3L14.2 7.6"/></svg><span>Un seul interlocuteur</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="asset-04.jpg" alt="Professionnel Travauzia en photo réaliste, bras croisés, T-shirt Travauzia, devant un intérieur propre et lumineux">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trade-strip" data-page="accueil" aria-label="Nos métiers">
+  <div class="wrap">
+    <span>Nettoyage courant</span><i>•</i><span>Bureaux &amp; commerces</span><i>•</i><span>Après chantier</span><i>•</i><span>Remise en état</span><i>•</i><span>Copropriétés</span><i>•</i><span>Vitres</span><i>•</i><span>Sols</span><i>•</i><span>Débarras</span>
+  </div>
+</div>
+
+
+<section class="section" id="creer-devis" data-page="accueil">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">✨ Votre projet en images</span>
+      <h2>Photographiez votre pièce, <span class="grad">voyez-la propre</span></h2>
+      <p class="lead">Prenez la photo de votre pièce, générez son image « après » travaux, puis envoyez-nous votre demande : l'artisan vous répond avec un devis gratuit et sans engagement.</p>
+    </div>
+    <div class="card" style="max-width:900px;margin:26px auto 0">
+      <h3>📸 1. Votre pièce, avant et après</h3>
+      <div class="ba-photos">
+        <div>
+          <p class="mini" style="margin-bottom:6px"><strong>AVANT</strong> — la photo de votre pièce aujourd'hui</p>
+          <div class="ba-frame" id="cPrevAvant"><span>📷 Aucune photo<br><span class="mini">Caméra ou fichier</span></span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-neon" type="button" id="cCamAvant" style="flex:1">📷 Prendre la photo</button>
+            <label class="btn btn-ghost" style="flex:1;text-align:center;cursor:pointer">📁 Choisir un fichier<input id="cFileAvant" type="file" accept="image/*" capture="environment" hidden></label>
+          </div>
+        </div>
+        <div>
+          <p class="mini" style="margin-bottom:6px"><strong>APRÈS</strong> — généré par notre outil, ou votre photo si les travaux sont faits</p>
+          <div class="ba-frame" id="cPrevApres"><span>✨ Votre après apparaîtra ici<br><span class="mini">Bouton « Générer l'après » ci-dessous</span></span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-neon" type="button" id="cCamApres" style="flex:1">📷 Prendre la photo</button>
+            <label class="btn btn-ghost" style="flex:1;text-align:center;cursor:pointer">📁 Choisir un fichier<input id="cFileApres" type="file" accept="image/*" capture="environment" hidden></label>
+          </div>
+        </div>
+      </div>
+      <div id="cCompare" style="margin-top:14px"></div>
+      <p class="mini" id="cCamMsg" role="status" style="margin-top:8px"></p>
+      <button class="btn btn-neon" type="button" id="cGen" style="width:100%;margin-top:10px">✨ Générer l'après de ma pièce</button>
+      <p class="mini" id="cGenMsg" role="status" style="margin-top:8px">À partir de votre photo « avant », notre outil génère l’image de votre pièce nettoyée et remise en état : un aperçu d’inspiration pour vous projeter. Le devis officiel est établi gratuitement par l’entreprise après votre envoi.</p>
+      <h3 style="margin-top:26px">📐 2. Votre pièce et vos travaux</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label>Longueur (m)<input id="cLong" type="number" min="0" step="0.1" placeholder="Ex. : 5"></label>
+        <label>Hauteur (m)<input id="cHaut" type="number" min="0" step="0.1" placeholder="Ex. : 4"></label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label>Surface calculée (m²)<input id="cSurface" type="number" readonly></label>
+        <label>Type de travaux
+          <select id="cType">
+            <option>Nettoyage complet</option><option>Remise en état après travaux</option><option>Bureaux &amp; commerces</option>
+            <option>Vitres</option><option>Sols</option><option>Après chantier</option><option>Autre</option>
+          </select></label>
+      </div>
+      <label style="margin-top:12px">Décrivez votre projet<textarea id="cDesc" rows="3" placeholder="Ex. : nettoyage complet du salon après un déménagement…"></textarea></label>
+      <h3 style="margin-top:26px">📞 3. Vos coordonnées</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <label>Votre nom<input id="cNom" placeholder="Ex. : Marie Dupont"></label>
+        <label>Téléphone<input id="cTel" type="tel" placeholder="06 00 00 00 00"></label>
+        <label>E-mail<input id="cEmail" type="email" placeholder="vous@exemple.fr"></label>
+      </div>
+      <button class="btn btn-neon" type="button" id="cSend" style="width:100%;margin-top:14px">✉️ Envoyer ma demande de devis gratuit</button>
+      <button class="btn btn-ghost" type="button" id="cCopy" style="width:100%;margin-top:8px">📋 Copier ma demande</button>
+      <p class="mini" id="cMsg" role="status" style="margin-top:8px">L'envoi ouvre votre messagerie, déjà remplie — pensez à joindre vos photos avant / après au message. L’entreprise vous répond sous 24 h ouvrées.</p>
+    </div>
+  </div>
+</section>
+
+<section id="expertises" data-page="accueil">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker">Nos expertises</p>
+      <h2 style="text-transform:uppercase">Tous vos travaux, <span class="n">un seul interlocuteur</span></h2>
+      <p class="lede">Des finitions soignées, du premier coup de pinceau à la dernière touche.</p>
+    </div>
+    <div class="medallions">
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="6" rx="1.5"/><path d="M16 7h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7v3"/><rect x="10.5" y="16" width="3" height="5" rx="1"/></svg></span><h3>Nettoyage courant</h3><p>Entretien régulier des bâtiments : halls, escaliers, bureaux et surfaces communes, toujours impeccables.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/></svg></span><h3>Bureaux &amp; commerces</h3><p>Nettoyage de bureaux, commerces et locaux professionnels, en horaires adaptés à votre activité.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 1 3.4 10.9c-.7.5-1 1.2-1.2 2.1H9.8c-.2-.9-.5-1.6-1.2-2.1A6 6 0 0 1 12 3z"/><path d="M9.5 18h5M10.2 21h3.6"/><path d="M12.9 6.8 10.7 11h1.7l-.9 3.2 2.9-4h-1.7l.8-3.4z" fill="currentColor" stroke="none"/></svg></span><h3>Après chantier</h3><p>Évacuation des poussières et traces de travaux : le chantier est rendu propre, prêt à être utilisé.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h10V7a3 3 0 0 1 3-3h.5A2.5 2.5 0 0 1 19 6.5V8h-6"/><path d="M5 10v2.5A4.5 4.5 0 0 0 9.5 17h.5A4.5 4.5 0 0 0 14.5 12.5V11"/><path d="M12 4.5v3M9.5 6h5"/><path d="M17.5 15.5s2 2.1 2 3.4a2 2 0 1 1-4 0c0-1.3 2-3.4 2-3.4z"/></svg></span><h3>Remise en état</h3><p>Après un départ, un sinistre ou des travaux : nettoyage complet et remise en état des lieux.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.5v-6.5M9.7 13.2 12 10.9l2.3 2.3"/></svg></span><h3>Copropriétés</h3><p>Parties communes, cages d’escalier, parkings et locaux poubelles entretenus toute l’année.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v7M15 12v7"/></svg></span><h3>Vitres</h3><p>Vitres, vitrines et surfaces vitrées nettoyées sans traces, en hauteur comme au sol.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5 15.5 3l4.5 4.5L10 18H6.5L3 15.5z"/><path d="M6.5 18l-1 3M9.5 18.5l-1 2.5M12.5 17l-.5 3"/><path d="M15 12.5 20.5 18a2.4 2.4 0 0 1-3.4 3.4L13 17.5"/></svg></span><h3>Sols</h3><p>Décapage, nettoyage et protection de tous les sols : carrelage, parquet, PVC, moquette.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="6" rx=".8"/><rect x="3" y="13" width="18" height="6" rx=".8"/><path d="M9 5v6M16 13v6M14 5v6M8 13v6"/></svg></span><h3>Débarras</h3><p>Débarras de caves, greniers, logements et locaux, avec évacuation des encombrants.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx=".8"/><rect x="13.5" y="4" width="7" height="16" rx=".8"/><path d="M7 8v.01M7 16v.01M17 8v.01M17 16v.01" stroke-width="2.6"/></svg></span><h3>Haute pression</h3><p>Nettoyage haute pression des extérieurs : terrasses, façades, cours et parkings.</p></button>
+      <button class="medallion" type="button" data-go="devis"><span class="med"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h9V4M13 12v8M17.5 12v8M13 16h7"/></svg></span><h3>Locations</h3><p>Ménage complet entre deux locations, courte ou longue durée : le logement est prêt pour les suivants.</p></button>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="realisations-home" data-page="accueil">
+  <div class="wrap">
+    <div class="real-grid">
+      <div class="real-side">
+        <p class="kicker">Réalisations</p>
+        <h2 style="text-transform:uppercase">La preuve<br><span class="n">en images</span></h2>
+        <p class="lede" style="margin-bottom:20px">Glissez pour découvrir la transformation. Un nettoyage complet, du sol au plafond, pour un intérieur impeccable.</p>
+        <div class="room-tabs" role="group" aria-label="Choisir la pièce à comparer avant / après">
+          <button type="button" class="on" data-roomtab data-before="asset-05.jpg" data-after="asset-06.jpg" data-name="le salon">Salon</button>
+          <button type="button" data-roomtab data-before="asset-07.jpg" data-after="asset-08.jpg" data-name="la cuisine">Cuisine</button>
+          <button type="button" data-roomtab data-before="asset-09.jpg" data-after="asset-10.jpg" data-name="la salle de bain">Salle de bain</button>
+          <button type="button" data-roomtab data-before="asset-11.jpg" data-after="asset-12.jpg" data-name="la chambre">Chambre</button>
+        </div>
+        <div class="real-stats">
+          <div><b>Ardennes</b><span>Secteur d’intervention</span></div>
+          <div><b>Devis gratuit</b><span>Sans engagement</span></div>
+          <div><b>Avant / Après</b><span>En photo, avant de décider</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="ba" id="baHome">
+          <img id="baHomeBefore" src="asset-05.jpg" alt="Salon avant nettoyage : pièce encrassée, sol sale, désordre">
+          <img class="after" id="baHomeAfter" src="asset-06.jpg" alt="Salon après nettoyage Travauzia : propre, rangé et lumineux">
+          <span class="lbl l">AVANT</span><span class="lbl r">APRÈS</span>
+          <div class="handle"></div>
+        </div>
+        <input class="ba-range" id="baHomeRange" type="range" min="0" max="100" value="50" aria-label="Comparer la pièce avant et après nettoyage">
+        <button class="real-link" type="button" data-go="realisations">Voir toutes nos réalisations <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="real-cards">
+        <figure><img src="asset-08.jpg" alt="Cuisine nettoyée par Travauzia : propre et éclatante"><figcaption>CUISINE</figcaption></figure>
+        <figure><img src="asset-10.jpg" alt="Salle de bain nettoyée par Travauzia : impeccable et brillante"><figcaption>SALLE DE BAIN</figcaption></figure>
+        <figure><img src="asset-12.jpg" alt="Chambre nettoyée par Travauzia : fraîche et rangée"><figcaption>CHAMBRE</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" data-page="accueil">
+  <div class="wrap">
+    <div class="methode-grid">
+      <div>
+        <p class="kicker">Notre méthode</p>
+        <h2 style="text-transform:uppercase">Pose de revêtement, <span class="n">étape par étape</span></h2>
+        <p class="lede">Suivez en vidéo les grandes étapes d'une pose réussie, pour un résultat durable et impeccable.</p>
+      </div>
+      <div>
+        <div class="methode-head">
+          <p class="kicker">Pour vos sols &amp; murs</p>
+          <h2 style="text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,1.8rem)">Des matériaux qui font la différence</h2>
+          <p class="lede" style="margin-bottom:0">Parquet, carrelage, vinyle, peinture... nous vous conseillons les meilleurs revêtements selon votre style et votre budget.</p>
+        </div>
+        <div class="methode-vids">
+          <button class="vid" data-video="sol">
+            <span class="ph"><span class="num">01</span><img src="asset-13.jpg" alt="Préparation : l'entrée avant travaux, support à reprendre"><span class="play"><i>▶</i></span><span class="dur">01:24</span></span>
+            <span class="body"><h3>État des lieux</h3><p>Visite et devis gratuit sous 24 h ouvrées</p></span>
+          </button>
+          <button class="vid" data-video="marbre">
+            <span class="ph"><span class="num">02</span><img src="asset-14.jpg" alt="Nettoyage en profondeur de l’entrée"><span class="play"><i>▶</i></span><span class="dur">02:17</span></span>
+            <span class="body"><h3>Nettoyage</h3><p>Nettoyage en profondeur, pièce par pièce</p></span>
+          </button>
+          <button class="vid" data-video="panneaux">
+            <span class="ph"><span class="num">03</span><img src="asset-12.jpg" alt="Finitions : le détail soigné dans la chambre nettoyée"><span class="play"><i>▶</i></span><span class="dur">01:38</span></span>
+            <span class="body"><h3>Finitions</h3><p>Le détail qui rend l’ensemble impeccable</p></span>
+          </button>
+          <button class="vid" data-video="credence">
+            <span class="ph"><span class="num">04</span><img src="asset-15.jpg" alt="Résultat : le salon terminé, impeccable et prêt à vivre"><span class="play"><i>▶</i></span><span class="dur">00:58</span></span>
+            <span class="body"><h3>Résultat</h3><p>Un intérieur impeccable, prêt à vivre</p></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avant-apres" data-page="realisations">
+  <div class="wrap">
+    <p class="kicker">Avant / Après</p>
+    <h2>Un intérieur entier, <span class="n">avant / après</span></h2>
+    <p class="lede">Point de départ : un appartement complet à l'abandon — murs fissurés, sols détruits, cuisine et salle de bain hors d'usage. Arrivée : un intérieur haut de gamme, pièce par pièce. Faites glisser le curseur sur le salon :</p>
+    <div class="ba" id="baSlider">
+      <img src="asset-05.jpg" alt="Salon avant rénovation : murs écaillés, plafond dégradé, sol détruit et débris">
+      <img class="after" src="asset-06.jpg" alt="Salon après rénovation Travauzia : panneau marbre, éclairage LED orange, mobilier design">
+      <span class="lbl l">AVANT</span><span class="lbl r">APRÈS</span>
+      <div class="handle"></div>
+    </div>
+    <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Comparer le salon avant et après rénovation">
+    <p class="ba-note">Glissez le curseur de gauche à droite pour révéler la rénovation.</p>
+  </div>
+</section>
+
+<section class="alt" id="pieces" data-page="realisations">
+  <div class="wrap">
+    <p class="kicker">Pièce par pièce</p>
+    <h2>Toutes les pièces, <span class="n">nettoyées en profondeur</span></h2>
+    <p class="lede">Chaque pièce de l'appartement a été reprise entièrement. Basculez entre l'avant et l'après, et retrouvez pour chacune les travaux réalisés et le revêtement utilisé.</p>
+    <div class="rooms" id="rooms"></div>
+  </div>
+</section>
+
+<section id="revetements" data-page="poses">
+  <div class="wrap">
+    <p class="kicker">Nos revêtements</p>
+    <h2>Nos prestations, <span class="n">pièce par pièce</span></h2>
+    <p class="lede">Le rendu « pierre, marbre et métal » de cet appartement ne vient pas de matériaux lourds et coûteux : ce sont nos revêtements adhésifs et clipsables de notre sélection, posés directement sur l’existant, sans démolition.</p>
+    <div class="mats">
+      <div class="mat-card"><h3>Nettoyage des sols</h3><p>Décapage, lavage et protection des sols durs et souples : ils retrouvent leur éclat d’origine, sans traces.</p><div class="where">Salon · Chambre · Entrée</div></div>
+      <div class="mat-card"><h3>Murs et surfaces</h3><p>Lessivage des murs, portes et surfaces : les traces du quotidien et des travaux disparaissent.</p><div class="where">Salon · Salle de bain</div></div>
+      <div class="mat-card"><h3>Dépoussiérage complet</h3><p>Dépoussiérage minutieux de toutes les surfaces, y compris les endroits difficiles d’accès.</p><div class="where">Chambre</div></div>
+      <div class="mat-card"><h3>Dégraissage cuisine</h3><p>Dégraissage complet de la cuisine : plans de travail, crédence, électroménager et hotte.</p><div class="where">Cuisine</div></div>
+      <div class="mat-card"><h3>Sanitaires éclatants</h3><p>Détartrage et désinfection des sanitaires : robinetterie brillante, joints et faïences impeccables.</p><div class="where">Cuisine · Salle de bain</div></div>
+      <div class="mat-card"><h3>Vitres sans traces</h3><p>Vitres, miroirs et surfaces vitrées nettoyés sans traces, pour une lumière retrouvée.</p><div class="where">Entrée · Couloir</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="videos" data-page="poses">
+  <div class="wrap">
+    <p class="kicker">En chantier</p>
+    <h2>La pose des revêtements, <span class="n">étape par étape</span></h2>
+    <p class="lede">Chaque pose décomposée en aperçu animé : préparation du support, pose de nos revêtements, finitions. Touchez une pose pour lancer son aperçu animé, image par image.</p>
+    <div class="vids">
+      <button class="vid" data-video="sol">
+        <span class="ph"><img src="asset-14.jpg" alt="Pose des dalles PVC adhésives effet chêne dans l'entrée rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
+        <span class="body"><h3>Pose du sol PVC adhésif chêne</h3><p>Ragréage, pose lame par lame et plinthes — entrée et salon.</p></span>
+      </button>
+      <button class="vid" data-video="marbre">
+        <span class="ph"><img src="asset-10.jpg" alt="Pose des panneaux muraux adhésifs effet marbre dans la salle de bain rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
+        <span class="body"><h3>Pose des panneaux marbre — salle de bain</h3><p>Découpe, collage des panneaux effet marbre et joints silicone, douche comprise.</p></span>
+      </button>
+      <button class="vid" data-video="panneaux">
+        <span class="ph"><img src="asset-12.jpg" alt="Pose des panneaux muraux 3D rétroéclairés dans la chambre rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
+        <span class="body"><h3>Pose des panneaux 3D — chambre</h3><p>Pose des panneaux relief, ruban LED et finitions tête de lit.</p></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="metiers" data-page="metiers">
+  <div class="wrap">
+    <p class="kicker">Tous les métiers</p>
+    <h2>Un seul interlocuteur, <span class="n">tous les corps de métier</span></h2>
+    <p class="lede">Travauzia, artisan en rénovation du bâtiment et de l'intérieur, coordonne l'ensemble du chantier — comme sur cet appartement, repris de la démolition aux finitions.</p>
+    <div class="trades">
+      <div class="trade"><div class="ic">🎨</div><h3>Peinture &amp; enduits</h3><p>Reprise des murs fissurés, enduits, sous-couches et peintures de finition aux teintes choisies avec vous.</p></div>
+      <div class="trade"><div class="ic">🧱</div><h3>Carrelage &amp; revêtements</h3><p>Carrelage, dalles PVC, panneaux muraux et films adhésifs de notre sélection, sols et murs, pièces humides comprises.</p></div>
+      <div class="trade"><div class="ic">⚡</div><h3>Électricité</h3><p>Remise aux normes du tableau, nouvelles prises et éclairages, rubans LED et liserés lumineux intégrés.</p></div>
+      <div class="trade"><div class="ic">🧊</div><h3>Isolation</h3><p>Isolation des murs et du plafond, traitement des ponts thermiques et confort phonique entre pièces.</p></div>
+      <div class="trade"><div class="ic">🚿</div><h3>Plomberie &amp; salle de bain</h3><p>Remplacement complet des réseaux, douche à l'italienne, double vasque et robinetterie dorée.</p></div>
+      <div class="trade"><div class="ic">🚪</div><h3>Menuiserie &amp; finitions</h3><p>Portes, plinthes, meubles sur mesure et quincaillerie métal doré : le détail qui rend l'ensemble hyper classe.</p></div>
+      <div class="trade"><div class="ic">🏗️</div><h3>Maçonnerie</h3><p>Démolition, ouvertures de murs, reprises de structure, chapes et ragréages avant pose des revêtements.</p></div>
+      <div class="trade"><div class="ic">🧩</div><h3>Placo &amp; cloisons</h3><p>Cloisons, doublages, faux plafonds et niches décoratives rétroéclairées, comme dans la salle de bain du projet.</p></div>
+      <div class="trade"><div class="ic">🪵</div><h3>Parquet &amp; sols</h3><p>Parquet, stratifié et dalles PVC : préparation du support, pose et finitions dans toutes les pièces.</p></div>
+      <div class="trade"><div class="ic">🍳</div><h3>Cuisine sur mesure</h3><p>Conception et pose complète de la cuisine : meubles, plan de travail, crédence, électroménager et éclairages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis" data-page="accueil" style="padding-top:20px">
+  <div class="wrap">
+    <div class="devis-grid">
+      <div>
+        <h2 style="text-transform:uppercase">Votre projet <span class="gold-text">commence ici</span></h2>
+        <p class="lede" style="margin-bottom:0">Décrivez vos travaux en quelques clics, recevez un devis gratuit et détaillé sous 48h. Sans engagement.</p>
+        <ul class="devis-check">
+          <li><i aria-hidden="true">✓</i>Étude et conseils personnalisés</li>
+          <li><i aria-hidden="true">✓</i>Devis transparent et détaillé</li>
+          <li><i aria-hidden="true">✓</i>Artisan unique du début à la fin</li>
+          <li><i aria-hidden="true">✓</i>Travaux propres et garantis</li>
+        </ul>
+        <p class="mini" style="margin-top:18px">Ou appelez-nous directement au <a href="tel:+33612345678" style="color:#FFB37A;font-weight:800">06 12 34 56 78</a> — Lun - Sam : 8h à 19h.</p>
+      </div>
+      <div class="devis-panel">
+        <h3>DEMANDEZ VOTRE DEVIS GRATUIT</h3>
+        <p class="sub2">Réponse sous 48h — Sans engagement</p>
+        <form class="grid" id="devisForm">
+          <div><label for="nom">Votre nom</label><input id="nom" required placeholder="Votre nom"></div>
+          <div><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="Téléphone"></div>
+          <div><label for="email">Email</label><input id="email" type="email" placeholder="Email"></div>
+          <div><label for="type">Type de travaux</label>
+            <select id="type">
+              <option>Rénovation complète d'appartement</option>
+              <option>Rénovation d'une pièce</option>
+              <option>Cuisine</option>
+              <option>Salle de bain</option>
+              <option>Peinture / revêtements</option>
+              <option>Électricité / isolation</option>
+              <option>Autre projet</option>
+            </select></div>
+          <div class="full"><label for="msg">Votre projet</label><textarea id="msg" placeholder="Décrivez votre projet..."></textarea></div>
+          <div class="full"><button class="btn btn-neon" type="submit" style="width:100%">ENVOYER MA DEMANDE <span aria-hidden="true">→</span></button></div>
+        </form>
+        <p class="fineprint">En envoyant ce formulaire, vous acceptez d'être recontacté. Vos données restent confidentielles.</p>
+        <div class="recap" id="recap" aria-live="polite"></div>
+        <div id="copyRow" style="display:none;margin-top:14px"><button class="btn btn-ghost" id="copyBtn" type="button" style="color:#fff;border-color:rgba(255,255,255,.4)">Copier ma demande</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="installer" data-page="installer" style="padding-top:56px">
+  <div class="wrap">
+    <p class="kicker">Installer l'application</p>
+    <h2>Travauzia sur <span class="n">tous vos appareils</span></h2>
+    <p class="lede">Installez Travauzia sur votre téléphone ou votre ordinateur : une icône sur votre écran d'accueil ou votre bureau, et vos chantiers s'ouvrent en plein écran, comme une vraie application.</p>
+    <div class="card" style="padding:26px;margin-bottom:20px;text-align:center">
+      <img src="asset-03.jpg" alt="Logo Travauzia" style="height:74px;width:auto;border-radius:12px;margin:0 auto 14px;box-shadow:0 10px 26px rgba(0,0,0,.6)">
+      <button class="btn btn-neon" type="button" id="installBtn" style="font-size:1.05rem;padding:14px 30px">📲 Installer l'application Travauzia</button>
+      <p class="mini" id="installMsg" aria-live="polite" style="margin-top:12px">Touchez le bouton ci-dessus si votre appareil vous propose l'installation, ou suivez les étapes de votre appareil ci-dessous.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-card"><h3>🤖 Android (Chrome)</h3><ol><li>Ouvrez Travauzia dans Chrome.</li><li>Touchez le menu ⋮ en haut à droite.</li><li>Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».</li><li>Validez : l'icône Travauzia apparaît sur l'écran d'accueil.</li></ol></div>
+      <div class="install-card"><h3>💻 Ordinateur (Windows / Mac)</h3><ol><li>Ouvrez Travauzia dans Chrome ou Edge.</li><li>Cliquez sur l'icône d'installation dans la barre d'adresse (écran avec flèche), ou menu ⋮ → « Installer Travauzia ».</li><li>Validez : Travauzia s'ouvre dans sa propre fenêtre, comme un logiciel, avec un raccourci bureau.</li></ol></div>
+      <div class="install-card"><h3>🍎 iPhone / iPad (Safari)</h3><ol><li>Ouvrez Travauzia dans Safari.</li><li>Touchez le bouton Partager (carré avec flèche vers le haut).</li><li>Choisissez « Sur l'écran d'accueil », puis « Ajouter ».</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div style="display:flex;gap:16px;align-items:center">
+      <a class="logo-link" href="#accueil" data-go="accueil"><img class="logo-img" src="asset-03.jpg" alt="Logo Travauzia — Tous métiers"></a>
+      <div><strong style="letter-spacing:.12em;font-size:.8rem">NETTOYAGE • REMISE EN ÉTAT • PROPRETÉ</strong><br><span style="font-size:.86rem">On nettoie, vous respirez.</span></div>
+    </div>
+    <div style="text-align:center">
+      <div>© 2025 TRAVAUZIA — Tous droits réservés · Mentions légales · Confidentialité</div>
+      <div class="foot-trades"><span>Peinture</span><span>Carrelage</span><span>Électricité</span><span>Plomberie</span><span>Isolation</span><span>Maçonnerie</span><span>Menuiserie</span><span>Parquet</span><span>Placo</span><span>Cuisine &amp; Salle de bain</span></div>
+      <div class="artisan-links" style="justify-content:center;margin-top:12px">
+        <button class="mini-btn" type="button" data-go="accueil" data-scroll="expertises">Nos services</button>
+        <button class="mini-btn" type="button" data-go="realisations">Nos réalisations</button>
+        <button class="mini-btn" type="button" data-go="accueil" data-scroll="methode">Notre méthode</button>
+        <button class="mini-btn" type="button" data-go="devis">Devis gratuit</button>
+        
+      </div>
+    </div>
+    <div class="foot-right">
+      
+      <div><a href="mailto:contact@travauzia.fr">✉ contact@travauzia.fr</a></div>
+      <div style="font-size:.85rem">📍 Intervention à Charleville-Mézières et dans les Ardennes</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:8px">Entreprise individuelle Faysal AOULMI (TRAVAUZIA) — 3 place de Mohon, 08000 Charleville-Mézières<br>SIREN 134 250 364 · SIRET du siège : 134 250 364 00012</div>
+      <div style="margin-top:10px">
+        <a class="soc" href="#" aria-label="Instagram Travauzia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+        <a class="soc" href="#" aria-label="Facebook Travauzia">f</a>
+        <a class="soc" href="#" aria-label="TikTok Travauzia">♪</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+
+function eur(n){ return (Math.round(n*100)/100).toLocaleString('fr-FR')+' €'; }
+function escHtml(s){ return (''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* ---------- Curseur avant / après ---------- */
+(function(){
+  var box=document.getElementById('baSlider'), range=document.getElementById('baRange');
+  function upd(){ box.style.setProperty('--pos', range.value+'%'); }
+  range.addEventListener('input', upd); upd();
+})();
+
+/* ---------- Accueil : curseur salon + cartes pièces ---------- */
+(function(){
+  var box=document.getElementById('baHome'), range=document.getElementById('baHomeRange');
+  if(box&&range){ range.addEventListener('input', function(){ box.style.setProperty('--pos', range.value+'%'); }); }
+  document.querySelectorAll('[data-roomtab]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-roomtab]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var before=document.getElementById('baHomeBefore'), after=document.getElementById('baHomeAfter');
+      if(before&&after){
+        before.src=b.dataset.before; after.src=b.dataset.after;
+        before.alt='Avant rénovation : '+b.dataset.name;
+        after.alt='Après rénovation Travauzia : '+b.dataset.name;
+      }
+      if(range){ range.value=50; box.style.setProperty('--pos','50%'); }
+    });
+  });
+  document.querySelectorAll('.home-room').forEach(function(card){
+    var img=card.querySelector('.ph img'), tag=card.querySelector('.ph .tag');
+    card.querySelectorAll('.toggle button').forEach(function(b){
+      b.addEventListener('click',function(){
+        card.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});
+        b.classList.add('on');
+        var after=b.dataset.m==='after';
+        img.src=after?img.dataset.after:img.dataset.before;
+        tag.textContent=after?'APRÈS':'AVANT'; tag.classList.toggle('ap',after);
+      });
+    });
+  });
+})();
+
+/* ---------- Pièces avant / après ---------- */
+var ROOMS=[
+ {id:'salon', name:'Salon — pièce de vie', before:'asset-05.jpg', after:'asset-06.jpg',
+  desc:'La pièce la plus dégradée de l\u2019appartement : plafond écaillé, murs fissurés, parquet détruit.',
+  works:['Démolition complète et reprise des murs et du plafond','Nouvelle électricité et liseré LED intégré','Mur TV en panneaux marbre, mobilier sur mesure'],
+  mat:'Panneaux muraux effet marbre noir et or + lames de sol vinyle grain de bois'},
+ {id:'cuisine', name:'Cuisine', before:'asset-07.jpg', after:'asset-08.jpg',
+  desc:'Cuisine d\u2019origine hors d\u2019usage : meubles cassés, carrelage jauni, sol arraché.',
+  works:['Dépose complète et reprise plomberie / électricité','Meubles neufs, poignées métal doré, éclairage sous meubles hauts','Îlot central recouvert effet marbre veiné or'],
+  mat:'Recouvrement de plan de travail effet marbre + film adhésif fini céramique'},
+ {id:'sdb', name:'Salle de bain', before:'asset-09.jpg', after:'asset-10.jpg',
+  desc:'Baignoire rouillée, miroir brisé, carrelage fissuré et tuyauterie apparente corrodée.',
+  works:['Plomberie entièrement refaite, douche à l\u2019italienne créée','Double vasque sur meuble anthracite, robinetterie dorée','Miroir rétroéclairé et niche de douche lumineuse'],
+  mat:'Panneaux muraux effet marbre noir et or, pose douche comprise'},
+ {id:'chambre', name:'Chambre', before:'asset-11.jpg', after:'asset-12.jpg',
+  desc:'Papier peint arraché, parquet effondré, murs marqués par l\u2019humidité.',
+  works:['Traitement des murs, isolation et peinture complète','Tête de lit en panneaux relief rétroéclairés','Nouveau sol chêne et éclairage d\u2019ambiance chaud'],
+  mat:'Panneaux muraux 3D blancs + lames de sol vinyle grain de bois'},
+ {id:'entree', name:'Entrée & couloir', before:'asset-13.jpg', after:'asset-14.jpg',
+  desc:'Entrée sinistrée : porte dégradée, murs fissurés de haut en bas, sol détruit.',
+  works:['Reprise complète des murs en effet béton ciré','Porte d\u2019entrée neuve, console sur mesure','Liseré LED au sol et au plafond'],
+  mat:'Enduit décoratif effet sable + lames de sol vinyle grain de bois'}
+];
+var roomsEl=document.getElementById('rooms');
+ROOMS.forEach(function(r){
+  var card=document.createElement('article'); card.className='room';
+  card.innerHTML=
+   '<div class="ph"><img src="'+r.before+'" alt="'+r.name+' avant rénovation"><span class="tag">AVANT</span></div>'+
+   '<div class="body"><div class="toggle" role="group" aria-label="Basculer avant après pour '+r.name+'">'+
+   '<button type="button" class="on" data-m="before">Avant</button><button type="button" data-m="after">Après</button></div>'+
+   '<h3>'+r.name+'</h3><p>'+r.desc+'</p><ul>'+r.works.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul>'+
+   '<div class="mat"><b>Revêtement utilisé :</b> '+r.mat+'</div></div>';
+  var img=card.querySelector('.ph img'), tag=card.querySelector('.ph .tag');
+  card.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      card.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var after=b.dataset.m==='after';
+      img.src=after?r.after:r.before;
+      img.alt=r.name+(after?' après rénovation Travauzia':' avant rénovation');
+      tag.textContent=after?'APRÈS':'AVANT'; tag.classList.toggle('ap',after);
+    });
+  });
+  roomsEl.appendChild(card);
+});
+
+/* ---------- Vidéos de pose (aperçu animé) ---------- */
+var VIDEOS={
+ sol:{title:'Pose du sol PVC adhésif chêne', before:'asset-13.jpg', after:'asset-14.jpg',
+   desc:'Aperçu animé de la pose : du sol détruit de l\u2019entrée aux dalles PVC chêne posées, plinthes comprises.',
+   steps:['1 · Ragréage du sol existant','2 · Pose des dalles PVC adhésives, lame par lame','3 · Plinthes et finitions — rendu final']},
+ marbre:{title:'Pose des panneaux marbre — salle de bain', before:'asset-09.jpg', after:'asset-10.jpg',
+   desc:'Aperçu animé de la pose : de la baignoire rouillée aux panneaux marbre noir et or et à la douche à l\u2019italienne.',
+   steps:['1 · Préparation et étanchéité des murs','2 · Collage des panneaux marbre grand format','3 · Joints silicone et robinetterie dorée — rendu final']},
+ panneaux:{title:'Pose des panneaux 3D — chambre', before:'asset-11.jpg', after:'asset-12.jpg',
+   desc:'Aperçu animé de la pose : du papier peint arraché au mur 3D rétroéclairé derrière la tête de lit.',
+   steps:['1 · Reprise et isolation du mur','2 · Pose des panneaux 3D relief géométrique','3 · Ruban LED et finitions — rendu final']},
+ credence:{title:'Pose de la crédence inox — cuisine', before:'asset-07.jpg', after:'asset-08.jpg',
+   desc:'Aperçu animé de la pose : de la cuisine hors d\u2019usage à la crédence inox brossé et au plan de travail effet marbre.',
+   steps:['1 · Protection et dégraissage des supports','2 · Pose de la crédence inox brossé','3 · Recouvrement du plan de travail effet marbre — rendu final']}
+};
+var modal=document.getElementById('videoModal'), stepTimer=null;
+function openVideo(key){
+  var v=VIDEOS[key]; if(!v) return;
+  document.getElementById('modalBefore').src=v.before;
+  document.getElementById('modalAfter').src=v.after;
+  document.getElementById('modalTitle').textContent=v.title;
+  document.getElementById('modalDesc').textContent=v.desc;
+  modal.classList.add('open'); playSteps(v);
+  document.getElementById('modalReplay').onclick=function(){ playSteps(v); };
+}
+function playSteps(v){
+  modal.classList.remove('playing'); void modal.offsetWidth; modal.classList.add('playing');
+  var el=document.getElementById('modalStep'); clearInterval(stepTimer);
+  var i=0; el.textContent=v.steps[0];
+  stepTimer=setInterval(function(){ i++; if(i<v.steps.length){ el.textContent=v.steps[i]; } else { clearInterval(stepTimer); } },3000);
+}
+document.querySelectorAll('[data-video]').forEach(function(b){ b.addEventListener('click',function(){ openVideo(b.dataset.video); }); });
+document.getElementById('modalClose').addEventListener('click',function(){ modal.classList.remove('open','playing'); clearInterval(stepTimer); });
+modal.addEventListener('click',function(e){ if(e.target===modal){ modal.classList.remove('open','playing'); clearInterval(stepTimer); } });
+
+
+/* ---------- Créer mon devis (client) : photos, pièce, formulaire ---------- */
+var cPhotos = { avant: null, apres: null };
+function cLirePhoto(input, slot){
+  var f = input.files && input.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    cPhotos[slot] = r.result;
+    var prev = document.getElementById(slot==='avant' ? 'cPrevAvant' : 'cPrevApres');
+    prev.innerHTML = '<img src="'+r.result+'" alt="Photo '+(slot==='avant'?'avant':'après')+' de votre pièce" style="width:100%;border-radius:10px;display:block">';
+    cCompareRender();
+  };
+  r.readAsDataURL(f);
+}
+function cOuvrirCamera(slot){
+  var msg = document.getElementById('cCamMsg');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg.textContent = 'La caméra n\u2019est pas disponible ici : utilisez « Choisir un fichier » pour envoyer votre photo.';
+    document.getElementById(slot==='avant' ? 'cFileAvant' : 'cFileApres').click();
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+    .then(function(stream){
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(5,8,12,.94);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
+      wrap.innerHTML = '<video autoplay playsinline style="max-width:100%;max-height:70vh;border-radius:12px"></video><div style="display:flex;gap:10px"><button class="btn btn-neon" type="button">📸 Capturer</button><button class="btn btn-ghost" type="button">Annuler</button></div>';
+      document.body.appendChild(wrap);
+      var video = wrap.querySelector('video'); video.srcObject = stream;
+      function fermer(){ stream.getTracks().forEach(function(t){ t.stop(); }); wrap.remove(); }
+      wrap.querySelectorAll('button')[1].addEventListener('click', fermer);
+      wrap.querySelectorAll('button')[0].addEventListener('click', function(){
+        var c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+        c.getContext('2d').drawImage(video, 0, 0);
+        cPhotos[slot] = c.toDataURL('image/jpeg', 0.9);
+        var prev = document.getElementById(slot==='avant' ? 'cPrevAvant' : 'cPrevApres');
+        prev.innerHTML = '<img src="'+cPhotos[slot]+'" alt="Photo '+(slot==='avant'?'avant':'après')+' de votre pièce" style="width:100%;border-radius:10px;display:block">';
+        cCompareRender(); fermer();
+        msg.textContent = '✓ Photo '+(slot==='avant'?'« avant »':'« après »')+' enregistrée.';
+      });
+    })
+    .catch(function(){
+      msg.textContent = 'La caméra est refusée ou indisponible : utilisez « Choisir un fichier » pour envoyer votre photo.';
+      document.getElementById(slot==='avant' ? 'cFileAvant' : 'cFileApres').click();
+    });
+}
+function cCompareRender(){
+  var box = document.getElementById('cCompare');
+  if(cPhotos.avant && cPhotos.apres){
+    box.innerHTML = '<p class="mini" style="margin-bottom:6px"><strong>Comparez :</strong> faites glisser le curseur</p><div class="ba-compare"><img src="'+cPhotos.avant+'" alt="Avant travaux"><div class="ba-after" style="width:50%"><img src="'+cPhotos.apres+'" alt="Après travaux"></div><div class="ba-handle" style="left:50%"></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>';
+    var range = box.querySelector('input[type=range]');
+    range.addEventListener('input', function(){
+      box.querySelector('.ba-after').style.width = range.value+'%';
+      box.querySelector('.ba-handle').style.left = range.value+'%';
+    });
+  } else box.innerHTML = '';
+}
+function cDemandeText(){
+  var L = parseFloat(document.getElementById('cLong').value)||0;
+  var H = parseFloat(document.getElementById('cHaut').value)||0;
+  var surf = Math.round(L*H*100)/100;
+  var lignes = ['DEMANDE DE DEVIS GRATUIT — TRAVAUZIA', '',
+    'Nom : '+(document.getElementById('cNom').value||'—'),
+    'Téléphone : '+(document.getElementById('cTel').value||'—'),
+    'E-mail : '+(document.getElementById('cEmail').value||'—'), '',
+    'Pièce : '+L+' m × '+H+' m = '+(''+surf).replace('.',',')+' m²',
+    'Type de travaux : '+document.getElementById('cType').value,
+    'Projet : '+(document.getElementById('cDesc').value||'—'), '',
+    'Photos avant / après prises sur le site (à joindre à ce message si possible).'];
+  return lignes.join('\n');
+}
+(function(){
+  document.getElementById('cFileAvant').addEventListener('change', function(){ cLirePhoto(this, 'avant'); });
+  document.getElementById('cFileApres').addEventListener('change', function(){ cLirePhoto(this, 'apres'); });
+  document.getElementById('cCamAvant').addEventListener('click', function(){ cOuvrirCamera('avant'); });
+  document.getElementById('cCamApres').addEventListener('click', function(){ cOuvrirCamera('apres'); });
+  function cCalc(){ var L=parseFloat(document.getElementById('cLong').value)||0, H=parseFloat(document.getElementById('cHaut').value)||0; document.getElementById('cSurface').value = (Math.round(L*H*100)/100)||''; }
+  document.getElementById('cLong').addEventListener('input', cCalc);
+  document.getElementById('cHaut').addEventListener('input', cCalc);
+  document.getElementById('cSend').addEventListener('click', function(){
+    var nom = document.getElementById('cNom').value||'';
+    var sujet = encodeURIComponent('Demande de devis gratuit Travauzia'+(nom?' — '+nom:''));
+    var corps = encodeURIComponent(cDemandeText());
+    window.location.href = 'mailto:contact@travauzia.fr?subject='+sujet+'&body='+corps;
+    document.getElementById('cMsg').textContent = '✓ Votre messagerie s\u2019ouvre avec la demande déjà remplie : pensez à joindre vos photos avant / après, puis envoyez.';
+  });
+  document.getElementById('cCopy').addEventListener('click', function(){
+    var texte = cDemandeText();
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(texte).then(function(){ document.getElementById('cMsg').textContent = '✓ Demande copiée : collez-la dans votre messagerie et envoyez-la à contact@travauzia.fr, avec vos photos.'; }); }
+  });
+})();
+
+/* ---------- Générer l'après (client) : photo seule -> image après ---------- */
+var GEN_URL = 'https://gorrjoupdqofmrfolfaj.supabase.co/functions/v1/generer-apres';
+var GEN_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvcnJqb3VwZHFvZm1yZm9sZmFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2OTYyNzIsImV4cCI6MjExNDI3MjI3Mn0.hYmbwH8dJX4yXVOPSYFRXxCeHGORE7XL0AXzzFjCfrk';
+function reduireImage(source, maxDim){
+  return new Promise(function(resolve, reject){
+    var img = new Image();
+    img.onload = function(){
+      var s = Math.min(1, maxDim/Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = reject;
+    img.src = source;
+  });
+}
+(function(){
+  var btn = document.getElementById('cGen'); if(!btn) return;
+  btn.addEventListener('click', function(){
+    var msg = document.getElementById('cGenMsg');
+    if(!cPhotos.avant){ msg.textContent = '⚠️ Prenez d\u2019abord la photo « avant » de votre pièce (étape 1).'; return; }
+    btn.disabled = true; btn.textContent = '⏳ Génération en cours… (environ 30 secondes)';
+    msg.textContent = 'Nous préparons le rendu de votre pièce rénovée…';
+    reduireImage(cPhotos.avant, 500)
+      .then(function(photoB64){
+        return fetch(GEN_URL, { method: 'POST', headers: { 'Authorization': 'Bearer '+GEN_KEY, 'apikey': GEN_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ photo: { data: photoB64, type: 'image/jpeg' }, references: [], largeur: 1024, hauteur: 1024 }) });
+      })
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        if(!res.ok || !res.j.image){ throw new Error((res.j && res.j.erreur) || 'Le rendu n\u2019a pas pu être produit, réessayez dans un moment.'); }
+        cPhotos.apres = 'data:'+(res.j.type||'image/png')+';base64,'+res.j.image;
+        document.getElementById('cPrevApres').innerHTML = '<img src="'+cPhotos.apres+'" alt="Votre pièce après travaux (rendu généré)" style="width:100%;border-radius:10px;display:block">';
+        cCompareRender();
+        msg.textContent = '✓ Votre après est généré : comparez avec le curseur ci-dessus. Rendu d\u2019inspiration — le devis officiel, gratuit, est établi par l\u2019artisan après votre envoi.';
+      })
+      .catch(function(e){ msg.textContent = '⚠️ '+(e.message||'Le service de rendu est injoignable, réessayez dans un moment.'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = '✨ Générer l\u2019après de ma pièce'; });
+  });
+})();
+
+/* ---------- Devis public ---------- */
+document.getElementById('devisForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var txt='DEMANDE DE DEVIS — TRAVAUZIA\n'+
+   'Nom : '+document.getElementById('nom').value+'\n'+
+   'Téléphone : '+document.getElementById('tel').value+'\n'+
+   'Email : '+document.getElementById('email').value+'\n'+
+   'Type de travaux : '+document.getElementById('type').value+'\n'+
+   'Projet : '+document.getElementById('msg').value;
+  var recap=document.getElementById('recap');
+  recap.textContent=txt+'\n\nCopiez ce récapitulatif et transmettez-le à Travauzia pour recevoir votre devis gratuit.';
+  recap.classList.add('show');
+  document.getElementById('copyRow').style.display='block';
+  document.getElementById('copyBtn').onclick=function(){
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt); this.textContent='Demande copiée ✓'; }
+  };
+  recap.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ---------- PWA V1 : navigation par pages (un bouton = une page) ---------- */
+var PAGES=['accueil','realisations','poses','metiers','devis','installer'];
+var HASHMAP={'avant-apres':'realisations','pieces':'realisations','revetements':'poses','videos':'poses','top':'accueil','camera':'camera','fclm':'fclm','application':'application','dashboard':'dashboard','chantier':'chantier','devis':'devis','installer':'installer','metiers':'metiers'};
+function goPage(name){
+  if(PAGES.indexOf(name)<0) name='accueil';
+  if(name==='devis'){
+    name='accueil';
+    document.querySelectorAll('[data-page]').forEach(function(el){
+      el.classList.toggle('page-off', el.getAttribute('data-page')!=='accueil');
+    });
+    document.querySelectorAll('[data-go]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go')==='devis'); });
+    try{ history.replaceState(null,'','#devis'); }catch(e){}
+    setTimeout(function(){ var el=document.getElementById('devis'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+    return;
+  }
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    el.classList.toggle('page-off', el.getAttribute('data-page')!==name);
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-go')===name);
+  });
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  window.scrollTo({top:0,behavior:'auto'});
+  if(name==='dashboard' && !document.getElementById('dashPanel').hidden) renderDash();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click',function(){
+    goPage(b.getAttribute('data-go'));
+    var sc=b.getAttribute('data-scroll');
+    if(sc){ setTimeout(function(){ var el=document.getElementById(sc); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
+  });
+});
+(function initPage(){
+  var h=(location.hash||'').replace('#','');
+  goPage(HASHMAP[h]||h||'accueil');
+})();
+
+/* ---------- PWA : installation (Android, ordinateur, iPhone) ---------- */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredInstall=e;
+  document.getElementById('installMsg').textContent='✅ Votre navigateur propose l\u2019installation : touchez le bouton ci-dessus pour installer Travauzia sur cet appareil.';
+});
+window.addEventListener('appinstalled',function(){
+  deferredInstall=null;
+  document.getElementById('installMsg').textContent='🎉 Travauzia est installée sur cet appareil — retrouvez son icône sur l\u2019écran d\u2019accueil ou le bureau.';
+});
+document.getElementById('installBtn').addEventListener('click',function(){
+  var msg=document.getElementById('installMsg');
+  if(deferredInstall){
+    deferredInstall['prompt']();
+    deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+  }else if(window.matchMedia('(display-mode: standalone)').matches){
+    msg.textContent='✅ Travauzia est déjà installée sur cet appareil et ouverte comme une application.';
+  }else{
+    msg.textContent='ℹ️ Suivez les étapes de votre appareil ci-dessous pour ajouter Travauzia à votre écran d\u2019accueil ou à votre bureau.';
+  }
+});
+if('serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
+}
+
+</script>
+</body>
+</html>
